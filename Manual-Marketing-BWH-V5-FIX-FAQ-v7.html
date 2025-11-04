@@ -1,0 +1,4315 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual de Procesos de Marketing - BWH Hotels LATAM v5.0</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700;800;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            /* BWH Colors */
+            --primary: #1F4788;
+            --primary-dark: #163761;
+            --secondary: #4472C4;
+            --accent: #ED7D31;
+            --success: #70AD47;
+            --warning: #FFC000;
+            --danger: #C00000;
+            --info: #5B9BD5;
+            --header-blue: #0085CA;
+            
+            /* Dark Mode Colors (Default) */
+            --bg-main: #111419;
+            --bg-secondary: #171B22;
+            --bg-card: #1F2633;
+            --text-primary: #EAF2FF;
+            --text-secondary: #BAC6D9;
+            --text-muted: #8FA1B6;
+            --border: #2A3340;
+            --border-light: #323A48;
+            
+            /* Shadows */
+            --shadow-sm: 0 2px 8px rgba(0,0,0,.25);
+            --shadow: 0 6px 20px rgba(0,0,0,.35);
+            --shadow-md: 0 8px 24px rgba(0,0,0,.40);
+            --shadow-lg: 0 12px 32px rgba(0,0,0,.45);
+            --shadow-hover: 0 16px 40px rgba(0,0,0,.50);
+            
+            /* Animations */
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        [data-theme="light"] {
+            /* Light Mode Colors */
+            --bg-main: #FAFBFC;
+            --bg-secondary: #F5F7FA;
+            --bg-card: #FFFFFF;
+            --text-primary: #1A1F36;
+            --text-secondary: #5A6C7D;
+            --text-muted: #8798AD;
+            --border: #E1E8ED;
+            --border-light: #F0F4F8;
+            
+            /* Shadows for light mode */
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+            --shadow: 0 2px 8px rgba(31,71,136,0.08);
+            --shadow-md: 0 4px 12px rgba(31,71,136,0.10);
+            --shadow-lg: 0 8px 24px rgba(31,71,136,0.12);
+            --shadow-hover: 0 8px 32px rgba(31,71,136,0.16);
+        }
+        
+        body {
+            font-family: 'Raleway', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.7;
+            color: var(--text-primary);
+            background: var(--bg-main);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        /* SCROLLBAR CUSTOM */
+        ::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--bg-secondary);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 5px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-dark);
+        }
+        
+        /* PROGRESS BAR */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--header-blue) 0%, var(--success) 100%);
+            z-index: 10000;
+            transition: width 0.1s ease;
+            box-shadow: 0 0 10px rgba(0, 133, 202, 0.5);
+        }
+        
+        /* HEADER MEJORADO - FONDO AZUL #0085CA */
+        .header {
+            background: var(--header-blue);
+            color: white;
+            padding: 4rem 2rem 3rem 2rem;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: pulse 15s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(5%, 5%) scale(1.1); }
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .header h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.03em;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            color: white;
+        }
+        
+        .header .subtitle {
+            font-size: clamp(1rem, 3vw, 1.5rem);
+            font-weight: 300;
+            opacity: 0.95;
+            margin-bottom: 0.5rem;
+            color: white;
+        }
+        
+        .header .version-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-top: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white;
+        }
+        
+        .version-badge .emoji {
+            font-size: 1.2em;
+            margin-right: 0.3rem;
+        }
+        
+        /* IMPLEMENTATION GUIDE BANNER */
+        .implementation-banner {
+            background: var(--warning);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: var(--shadow-md);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .implementation-banner::before {
+            content: '⚡';
+            position: absolute;
+            font-size: 10rem;
+            opacity: 0.1;
+            top: -2rem;
+            right: -1rem;
+            transform: rotate(-15deg);
+        }
+        
+        .implementation-banner h2 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .implementation-banner p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* STICKY NAV MEJORADO - CON SOPORTE PARA MODO OSCURO */
+        .sticky-nav {
+            position: sticky;
+            top: 0;
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-md);
+            z-index: 9999;
+            padding: 0.75rem 1rem;
+            display: flex;
+            gap: 0.5rem;
+            overflow-x: auto;
+            border-bottom: 2px solid var(--header-blue);
+        }
+        
+        /* Modo claro - fondo claro */
+        [data-theme="light"] .sticky-nav {
+            background: rgba(255,255,255,0.95);
+        }
+        
+        /* Modo oscuro - fondo oscuro */
+        [data-theme="dark"] .sticky-nav {
+            background: rgba(31, 38, 51, 0.95);
+        }
+        
+        .sticky-nav::-webkit-scrollbar {
+            height: 4px;
+        }
+        
+        .sticky-nav a {
+            white-space: nowrap;
+            padding: 0.6rem 1.2rem;
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            border-radius: 8px;
+            background: var(--bg-secondary);
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+        
+        .sticky-nav a:hover {
+            background: var(--header-blue);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+        
+        /* CONTAINER */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        /* SECTIONS */
+        .section {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 3rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+        
+        .section h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            color: var(--header-blue);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .section h2 .emoji {
+            font-size: 2.5rem;
+        }
+        
+        .section h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 2rem 0 1rem 0;
+            color: var(--primary);
+        }
+        
+        .section h4 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin: 1.5rem 0 0.75rem 0;
+            color: var(--text-primary);
+        }
+        
+        .section p {
+            margin: 1rem 0;
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+        }
+        
+        /* CALLOUT BOXES */
+        .callout {
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+            border-left: 5px solid;
+            background: var(--bg-secondary);
+        }
+        
+        .callout h4 {
+            margin-top: 0;
+            font-size: 1.3rem;
+        }
+        
+        .callout-info {
+            border-color: var(--info);
+            background: linear-gradient(135deg, rgba(91,155,213,0.1) 0%, var(--bg-secondary) 100%);
+        }
+        
+        .callout-warning {
+            border-color: var(--warning);
+            background: linear-gradient(135deg, rgba(255,192,0,0.1) 0%, var(--bg-secondary) 100%);
+        }
+        
+        .callout-danger {
+            border-color: var(--danger);
+            background: linear-gradient(135deg, rgba(192,0,0,0.1) 0%, var(--bg-secondary) 100%);
+        }
+        
+        .callout-success {
+            border-color: var(--success);
+            background: linear-gradient(135deg, rgba(112,173,71,0.1) 0%, var(--bg-secondary) 100%);
+        }
+        
+        /* NAV CARD */
+        .nav-card {
+            background: linear-gradient(135deg, var(--header-blue) 0%, var(--primary) 100%);
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 3rem;
+            box-shadow: var(--shadow-lg);
+            color: white;
+        }
+        
+        .nav-card h2 {
+            color: white;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .nav-item {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.2);
+            border-radius: 16px;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+            color: white;
+            transition: var(--transition);
+        }
+        
+        .nav-item:hover {
+            background: rgba(255,255,255,0.2);
+            border-color: rgba(255,255,255,0.4);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .nav-item .emoji {
+            font-size: 2.5rem;
+            flex-shrink: 0;
+        }
+        
+        .nav-item-content {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+        
+        .nav-item-content strong {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: white;
+        }
+        
+        .nav-item-content span {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        /* PRIORITY CARDS */
+        .priority-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .priority-card {
+            background: var(--bg-secondary);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            border: 3px solid;
+            transition: var(--transition);
+        }
+        
+        .priority-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .priority-card.p1 {
+            border-color: var(--danger);
+            background: linear-gradient(135deg, rgba(192,0,0,0.05) 0%, var(--bg-secondary) 100%);
+        }
+        
+        .priority-card.p2 {
+            border-color: var(--warning);
+            background: linear-gradient(135deg, rgba(255,192,0,0.05) 0%, var(--bg-secondary) 100%);
+        }
+        
+        .priority-card.p3 {
+            border-color: var(--info);
+            background: linear-gradient(135deg, rgba(91,155,213,0.05) 0%, var(--bg-secondary) 100%);
+        }
+        
+        .priority-card.p4 {
+            border-color: var(--success);
+            background: linear-gradient(135deg, rgba(112,173,71,0.05) 0%, var(--bg-secondary) 100%);
+        }
+        
+        .priority-card h4 {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .priority-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 1rem;
+            color: white;
+        }
+        
+        .priority-badge.p1 {
+            background: var(--danger);
+        }
+        
+        .priority-badge.p2 {
+            background: var(--warning);
+        }
+        
+        .priority-badge.p3 {
+            background: var(--info);
+        }
+        
+        .priority-badge.p4 {
+            background: var(--success);
+        }
+        
+        .priority-card h5 {
+            color: var(--text-primary);
+            font-size: 1.1rem;
+            margin: 1.5rem 0 0.5rem 0;
+            font-weight: 700;
+        }
+        
+        .priority-card ul {
+            margin: 0.5rem 0;
+            padding-left: 1.5rem;
+        }
+        
+        .priority-card li {
+            margin: 0.5rem 0;
+            color: var(--text-secondary);
+        }
+        
+        /* TABLES */
+        table {
+            width: 100%;
+            margin: 2rem 0;
+            border-collapse: separate;
+            border-spacing: 0;
+            background: var(--bg-card);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        thead th {
+            background: linear-gradient(135deg, var(--header-blue) 0%, var(--primary) 100%);
+            color: white;
+            text-align: left;
+            padding: 1rem 1.25rem;
+            font-size: 0.95rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        thead th:first-child {
+            border-top-left-radius: 12px;
+        }
+        
+        thead th:last-child {
+            border-top-right-radius: 12px;
+        }
+        
+        tbody td {
+            border-bottom: 1px solid var(--border-light);
+            padding: 1rem 1.25rem;
+            vertical-align: top;
+            color: var(--text-secondary);
+        }
+        
+        tbody tr:hover {
+            background: var(--bg-secondary);
+        }
+        
+        tbody tr:last-child td:first-child {
+            border-bottom-left-radius: 12px;
+        }
+        
+        tbody tr:last-child td:last-child {
+            border-bottom-right-radius: 12px;
+        }
+        
+        /* TEAM CARDS */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .team-card {
+            background: var(--bg-secondary);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 2px solid var(--border-light);
+        }
+        
+        .team-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--header-blue);
+        }
+        
+        .team-card .avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--header-blue) 0%, var(--primary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 1rem auto;
+            box-shadow: var(--shadow-md);
+        }
+        
+        .team-card h4 {
+            color: var(--header-blue);
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin: 0.5rem 0;
+        }
+        
+        .team-card .role {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+        
+        .team-card .responsibilities {
+            text-align: left;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 2px solid var(--border-light);
+        }
+        
+        .team-card .responsibilities h5 {
+            color: var(--success);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+        
+        .team-card .responsibilities ul {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            padding-left: 1.2rem;
+        }
+        
+        .team-card .responsibilities li {
+            margin: 0.25rem 0;
+        }
+        
+        /* FAQ SECTION */
+        .faq-container {
+            margin: 2rem 0;
+        }
+        
+        .faq-item {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+            border: 2px solid var(--border-light);
+            transition: var(--transition);
+        }
+        
+        .faq-item:hover {
+            border-color: var(--header-blue);
+        }
+        
+        .faq-question {
+            padding: 1.25rem 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: var(--header-blue);
+            background: var(--bg-card);
+            transition: var(--transition);
+        }
+        
+        .faq-question:hover {
+            background: var(--bg-secondary);
+        }
+        
+        .faq-question::after {
+            content: '▼';
+            font-size: 0.8rem;
+            transition: var(--transition);
+        }
+        
+        .faq-item.active .faq-question::after {
+            transform: rotate(180deg);
+        }
+        
+        .faq-answer {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            color: var(--text-secondary);
+        }
+        
+        .faq-item.active .faq-answer {
+            padding: 1.5rem;
+            max-height: 1000px;
+        }
+        
+        /* CHECKLIST */
+        .checklist {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .checklist li {
+            padding: 0.75rem 0.75rem 0.75rem 2.5rem;
+            margin: 0.5rem 0;
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            position: relative;
+            transition: var(--transition);
+            color: var(--text-secondary);
+        }
+        
+        .checklist li:hover {
+            background: var(--bg-card);
+            transform: translateX(4px);
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .checklist li::before {
+            content: '✓';
+            position: absolute;
+            left: 0.75rem;
+            color: var(--success);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        
+        /* PROCESS FLOW - CON EMOJIS RELEVANTES */
+        .process-flow {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .process-step {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            background: var(--bg-card);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--header-blue);
+            transition: var(--transition);
+        }
+        
+        .process-step:hover {
+            transform: translateX(8px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .process-step .step-number {
+            flex-shrink: 0;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--header-blue) 0%, var(--primary) 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 800;
+            box-shadow: var(--shadow);
+        }
+        
+        .process-step .step-content {
+            flex: 1;
+        }
+        
+        .process-step .step-content h4 {
+            color: var(--header-blue);
+            margin: 0 0 0.5rem 0;
+            font-size: 1.2rem;
+        }
+        
+        .process-step .step-content p {
+            color: var(--text-secondary);
+            margin: 0;
+        }
+        
+        /* TAGS */
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+        
+        .tag {
+            display: inline-block;
+            padding: 0.4rem 0.9rem;
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-light);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            transition: var(--transition);
+        }
+        
+        .tag:hover {
+            background: var(--header-blue);
+            color: white;
+            border-color: var(--header-blue);
+            transform: translateY(-2px);
+        }
+        
+        /* FOOTER */
+        .footer {
+            background: linear-gradient(135deg, var(--header-blue) 0%, var(--primary) 100%);
+            color: white;
+            text-align: center;
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+        }
+        
+        .footer h3 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* SCROLL TO TOP */
+        .scroll-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            background: var(--header-blue);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: var(--shadow-lg);
+            opacity: 0;
+            pointer-events: none;
+            transition: var(--transition);
+            z-index: 9998;
+        }
+        
+        .scroll-top.visible {
+            opacity: 1;
+            pointer-events: all;
+        }
+        
+        .scroll-top:hover {
+            background: var(--primary-dark);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        /* UTILITIES */
+        .emoji-large {
+            font-size: 4rem;
+            text-align: center;
+            margin: 2rem 0;
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        .mt-2 { margin-top: 1rem; }
+        .mb-2 { margin-bottom: 1rem; }
+        .my-2 { margin: 1rem 0; }
+        
+        ul {
+            padding-left: 1.5rem;
+        }
+        
+        ul li {
+            margin: 0.5rem 0;
+            color: var(--text-secondary);
+        }
+        
+        strong {
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+        
+        code {
+            background: rgba(0, 133, 202, 0.1);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            color: var(--header-blue);
+            font-size: 0.9em;
+        }
+        
+        
+        /* THEME TOGGLE */
+        .theme-toggle {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            z-index: 10001;
+            background: var(--bg-card);
+            border: 2px solid var(--border);
+            border-radius: 50px;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            transition: var(--transition);
+        }
+        
+        .theme-toggle:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .theme-toggle .icon {
+            font-size: 1.2rem;
+        }
+        
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .section {
+                padding: 1.5rem;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .priority-grid,
+            .team-grid,
+            .nav-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .sticky-nav {
+                padding: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body data-theme="dark">
+    <!-- THEME TOGGLE -->
+    <div class="theme-toggle" id="themeToggle" role="button" tabindex="0" aria-label="Toggle theme">
+        <span class="icon">🌙</span>
+        <span class="label">Modo Claro</span>
+    </div>
+
+
+    <!-- PROGRESS BAR -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- HEADER -->
+    <div class="header">
+        <div class="header-content">
+            <h1>📋 Manual de Procesos de Marketing</h1>
+            <p class="subtitle">BWH Hotels LATAM</p>
+            <p class="subtitle">Guía Fun & Pro del Equipo</p>
+            <div class="version-badge">
+                <span class="emoji">🚀</span> Versión 5.0 | Documento Vivo | Noviembre 2025
+            </div>
+        </div>
+    </div>
+
+    <!-- IMPLEMENTATION GUIDE BANNER -->
+    <div class="implementation-banner">
+        <h2>⚡ Guía Rápida de Implementación</h2>
+        <p><strong>Primera vez adoptando un manual de procesos?</strong> Lee esta guía primero para adoptar las mejores prácticas 👇</p>
+    </div>
+
+    <!-- STICKY NAV -->
+        <nav class="sticky-nav">
+        <a href="#implementacion">🎯 Implementación</a>
+        <a href="#equipo">👥 Equipo</a>
+        <a href="#prioridades">🔥 Prioridades</a>
+        <a href="#slas">⏱️ SLAs</a>
+        <a href="#escalamientos">⚡ Escalamientos</a>
+        <a href="#social">📱 Social Media</a>
+        <a href="#diseno">🎨 Diseño</a>
+        <a href="#video">🎥 Video</a>
+        <a href="#newsnow">📰 NewsNow</a>
+        <a href="#salesrecap">📊 Sales Recap</a>
+        <a href="#pr">📣 PR</a>
+        <a href="#influencers">🤝 Influencers</a>
+        <a href="#seo">🔍 SEO</a>
+        <a href="#sem">💰 SEM</a>
+        <a href="#onboarding">🏨 Onboarding</a>
+        <a href="#emergencia">🚨 Emergencia</a>
+        <a href="#reuniones">🗓️ Reuniones</a>
+        <a href="#especificaciones">📐 Especificaciones</a>
+        <a href="#escalamiento-anti">🔔 Escalamiento</a>
+        <a href="#sharepoint">📁 SharePoint</a>
+        <a href="#reglas">📏 Reglas</a>
+        <a href="#glosario">📖 Glosario</a>
+    </nav>
+
+    <div class="container">
+
+        <!-- ÍNDICE DE NAVEGACIÓN -->
+        <div class="nav-card">
+            <h2>🗂️ Índice de Contenidos</h2>
+                        <div class="nav-grid">
+                <a href="#implementacion" class="nav-item">
+                    <span class="emoji">⚡</span>
+                    <div class="nav-item-content">
+                        <strong>Guía de Implementación</strong>
+                        <span>Cómo adoptar este manual por primera vez</span>
+                    </div>
+                </a>
+                <a href="#equipo" class="nav-item">
+                    <span class="emoji">👥</span>
+                    <div class="nav-item-content">
+                        <strong>Estructura del Equipo</strong>
+                        <span>Roles, responsabilidades y redistribución</span>
+                    </div>
+                </a>
+                <a href="#prioridades" class="nav-item">
+                    <span class="emoji">🔥</span>
+                    <div class="nav-item-content">
+                        <strong>Protocolo de Prioridades</strong>
+                        <span>P1, P2, P3, P4 en Planner</span>
+                    </div>
+                </a>
+                <a href="#slas" class="nav-item">
+                    <span class="emoji">⏱️</span>
+                    <div class="nav-item-content">
+                        <strong>SLAs y Tiempos</strong>
+                        <span>Ack vs Entrega por tipo de proyecto</span>
+                    </div>
+                </a>
+                <a href="#escalamientos" class="nav-item">
+                    <span class="emoji">⚡</span>
+                    <div class="nav-item-content">
+                        <strong>Escalamientos Anti-Cuellos</strong>
+                        <span>Cuándo y cómo escalar problemas</span>
+                    </div>
+                </a>
+                <a href="#social" class="nav-item">
+                    <span class="emoji">📱</span>
+                    <div class="nav-item-content">
+                        <strong>Redes Sociales</strong>
+                        <span>Calendario, programación y estrategia</span>
+                    </div>
+                </a>
+                <a href="#diseno" class="nav-item">
+                    <span class="emoji">🎨</span>
+                    <div class="nav-item-content">
+                        <strong>Diseño Gráfico</strong>
+                        <span>Solicitudes, templates y brand guidelines</span>
+                    </div>
+                </a>
+                <a href="#video" class="nav-item">
+                    <span class="emoji">🎥</span>
+                    <div class="nav-item-content">
+                        <strong>Producción de Video</strong>
+                        <span>Proceso completo de creación audiovisual</span>
+                    </div>
+                </a>
+                <a href="#newsnow" class="nav-item">
+                    <span class="emoji">📰</span>
+                    <div class="nav-item-content">
+                        <strong>BW NewsNow</strong>
+                        <span>Newsletter mensual con Power Automate</span>
+                    </div>
+                </a>
+                <a href="#salesrecap" class="nav-item">
+                    <span class="emoji">📊</span>
+                    <div class="nav-item-content">
+                        <strong>Sales Recap</strong>
+                        <span>Video mensual del equipo de ventas</span>
+                    </div>
+                </a>
+                <a href="#pr" class="nav-item">
+                    <span class="emoji">📣</span>
+                    <div class="nav-item-content">
+                        <strong>PR y Prensa</strong>
+                        <span>Estratégica y operativa</span>
+                    </div>
+                </a>
+                <a href="#influencers" class="nav-item">
+                    <span class="emoji">🤝</span>
+                    <div class="nav-item-content">
+                        <strong>Influencers</strong>
+                        <span>Colaboraciones y gestión de campañas</span>
+                    </div>
+                </a>
+                <a href="#seo" class="nav-item">
+                    <span class="emoji">🔍</span>
+                    <div class="nav-item-content">
+                        <strong>SEO y Listings</strong>
+                        <span>GBP, Yext y optimización</span>
+                    </div>
+                </a>
+                <a href="#sem" class="nav-item">
+                    <span class="emoji">💰</span>
+                    <div class="nav-item-content">
+                        <strong>SEM y Paid Media</strong>
+                        <span>Google Ads, Meta, Expedia</span>
+                    </div>
+                </a>
+                <a href="#onboarding" class="nav-item">
+                    <span class="emoji">🏨</span>
+                    <div class="nav-item-content">
+                        <strong>Onboarding Hoteles</strong>
+                        <span>Proceso completo en 10 etapas</span>
+                    </div>
+                </a>
+                <a href="#emergencia" class="nav-item">
+                    <span class="emoji">🚨</span>
+                    <div class="nav-item-content">
+                        <strong>Protocolo de Emergencia</strong>
+                        <span>Plan de acción para crisis de ocupación</span>
+                    </div>
+                </a>
+                <a href="#reuniones" class="nav-item">
+                    <span class="emoji">🗓️</span>
+                    <div class="nav-item-content">
+                        <strong>Reuniones de Equipo</strong>
+                        <span>Daily, brainstorming, reports y rituales</span>
+                    </div>
+                </a>
+                <a href="#reglas" class="nav-item">
+                    <span class="emoji">📏</span>
+                    <div class="nav-item-content">
+                        <strong>Reglas y Políticas</strong>
+                        <span>Guidelines críticas del equipo</span>
+                    </div>
+                </a>
+                <a href="#glosario" class="nav-item">
+                    <span class="emoji">📖</span>
+                    <div class="nav-item-content">
+                        <strong>Glosario</strong>
+                        <span>Términos técnicos del equipo</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- SECCIÓN: GUÍA DE IMPLEMENTACIÓN -->
+        <section id="implementacion" class="section">
+            <h2><span class="emoji">⚡</span> Guía de Implementación del Manual</h2>
+            
+            <div class="callout callout-warning">
+                <h4>🎯 ¡Atención! Primera vez con un manual estructurado</h4>
+                <p><strong>Este es un cambio importante para el equipo.</strong> Pasar de trabajar sin procesos documentados a seguir un manual requiere adaptación, paciencia y práctica. No esperamos perfección inmediata, pero sí compromiso con la mejora continua.</p>
+            </div>
+
+            <h3>Fase 1: Lectura y Familiarización (Semana 1)</h3>
+            <div class="process-flow">
+                <div class="process-step">
+                    <div class="step-number">📖</div>
+                    <div class="step-content">
+                        <h4>Lectura Individual Completa</h4>
+                        <p>Cada miembro del equipo debe leer el manual completo al menos una vez. No importa si no entiendes todo de inmediato.</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">✅</div>
+                    <div class="step-content">
+                        <h4>Marca tus Secciones Clave</h4>
+                        <p>Identifica las secciones que te afectan directamente en tu rol. Usa bookmarks o toma notas.</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">💡</div>
+                    <div class="step-content">
+                        <h4>Lista de Dudas</h4>
+                        <p>Anota todas las preguntas que surjan. Las resolveremos en la sesión de Q&A grupal.</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Fase 2: Sesión de Q&A Grupal (Semana 1 - Final)</h3>
+            <ul>
+                <li><strong>Duración:</strong> 90 minutos</li>
+                <li><strong>Facilitador:</strong> Héctor</li>
+                <li><strong>Objetivo:</strong> Resolver dudas, aclarar interpretaciones y validar entendimiento</li>
+                <li><strong>Formato:</strong> Por sección, levanta la mano y pregunta lo que necesites</li>
+            </ul>
+
+            <h3>Fase 3: Implementación Progresiva (Semanas 2-4)</h3>
+            <div class="callout callout-success">
+                <h4>✅ Regla de Oro: Referencia Antes de Ejecutar</h4>
+                <p>Durante las primeras 4 semanas, <strong>SIEMPRE consulta el manual antes de iniciar cualquier proyecto.</strong> Es normal que te tomes 5-10 minutos extra para revisar el proceso correcto.</p>
+            </div>
+
+            <div class="checklist">
+                <li>Semana 2: Enfócate en dominar SLAs y protocolo de prioridades</li>
+                <li>Semana 3: Implementa workflows de tu área (diseño, video, social, etc.)</li>
+                <li>Semana 4: Practica escalamientos y comunicación con hoteles</li>
+            </div>
+
+            <h3>Fase 4: Revisión y Ajustes (Mes 2)</h3>
+            <p>Al final del primer mes completo de uso:</p>
+            <ul>
+                <li>Retrospectiva de equipo: ¿Qué funcionó? ¿Qué no?</li>
+                <li>Propuestas de mejora documentadas</li>
+                <li>Actualización del manual a versión 3.1 con feedback</li>
+            </ul>
+
+            <h3>🎯 Checklist de Adopción Individual</h3>
+            <div class="callout callout-info">
+                <p><strong>Usa este checklist personal para validar tu adopción del manual:</strong></p>
+                <div class="checklist">
+                    <li>Leí el manual completo al menos una vez</li>
+                    <li>Identifiqué mis secciones clave y las marqué</li>
+                    <li>Participé activamente en la sesión de Q&A</li>
+                    <li>Consulto el manual ANTES de cada nuevo proyecto</li>
+                    <li>He usado el FAQ de mi área al menos 3 veces</li>
+                    <li>Conozco mis SLAs de memoria</li>
+                    <li>Sé a quién escalar cuando tengo un bloqueo</li>
+                    <li>He propuesto al menos una mejora al manual</li>
+                </div>
+            </div>
+
+            <h3>❌ Errores Comunes a Evitar</h3>
+            <div class="callout callout-danger">
+                <ul>
+                    <li><strong>Asumir que sabes sin consultar:</strong> Aunque tengas experiencia, el manual puede tener detalles específicos de BWH</li>
+                    <li><strong>No hacer preguntas por pena:</strong> Si no entiendes algo, pregunta. Es mejor aclarar ahora que equivocarse después</li>
+                    <li><strong>Saltarte pasos por "ahorro de tiempo":</strong> Los procesos están diseñados para evitar retrabajo. Síguelos completos</li>
+                    <li><strong>No reportar bloqueos a tiempo:</strong> Si algo te detiene por más de 2 horas, escala inmediatamente</li>
+                </ul>
+            </div>
+
+            <!-- FAQ IMPLEMENTACIÓN -->
+            <h3>❓ FAQ: Implementación</h3>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">¿Qué hago si el manual no cubre mi caso específico?</div>
+                    <div class="faq-answer">
+                        <p>Primero, revisa secciones relacionadas por si hay algo similar. Si definitivamente no está cubierto:</p>
+                        <ol>
+                            <li>Documenta el caso claramente</li>
+                            <li>Consulta con Héctor para definir el proceso</li>
+                            <li>Propón agregar ese caso al manual en la próxima versión</li>
+                        </ol>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">¿Puedo sugerir cambios al manual?</div>
+                    <div class="faq-answer">
+                        <p><strong>¡Absolutamente sí!</strong> Este es un documento vivo. Si encuentras:</p>
+                        <ul>
+                            <li>Procesos que se pueden optimizar</li>
+                            <li>Información desactualizada</li>
+                            <li>Pasos confusos o ambiguos</li>
+                            <li>Casos no contemplados</li>
+                        </ul>
+                        <p>Envía tu propuesta a Héctor con:</p>
+                        <ol>
+                            <li>Sección específica a mejorar</li>
+                            <li>Problema actual</li>
+                            <li>Solución propuesta</li>
+                            <li>Beneficio esperado</li>
+                        </ol>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">¿Cada cuánto se actualiza el manual?</div>
+                    <div class="faq-answer">
+                        <p>Hay dos tipos de actualizaciones:</p>
+                        <ul>
+                            <li><strong>Parches menores:</strong> Correcciones de errores o aclaraciones → cada 2 semanas si hay cambios</li>
+                            <li><strong>Versiones mayores:</strong> Cambios estructurales o nuevos procesos → trimestral o cuando sea necesario</li>
+                        </ul>
+                        <p>Siempre recibirás notificación cuando salga una nueva versión con un changelog de cambios.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">¿Qué pasa si no sigo el proceso y algo sale mal?</div>
+                    <div class="faq-answer">
+                        <p>Depende del contexto:</p>
+                        <ul>
+                            <li><strong>Primera vez / honesto error:</strong> Aprendizaje, se corrige y seguimos</li>
+                            <li><strong>Repetido después de feedback:</strong> Conversación 1:1 para entender el bloqueo</li>
+                            <li><strong>Impacto a cliente/hotel:</strong> Plan de corrección inmediato + post-mortem</li>
+                        </ul>
+                        <p>La idea NO es castigar errores, sino aprender y mejorar. Pero sí necesitamos seguir los procesos para mantener calidad.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: EQUIPO -->
+        <section id="equipo" class="section">
+            <h2><span class="emoji">👥</span> Estructura del Equipo</h2>
+            
+            <div class="callout callout-info">
+                <h4>🔄 Estamos en Reestructuración Estratégica</h4>
+                <p>El equipo está redistribuyendo actividades para <strong>maximizar talentos</strong>, <strong>desarrollar habilidades clave</strong> y <strong>eliminar silos</strong>. Cada persona tendrá nuevas responsabilidades alineadas a sus fortalezas y áreas de crecimiento.</p>
+            </div>
+
+            <div class="team-grid">
+                <!-- HÉCTOR -->
+                <div class="team-card">
+                    <div class="avatar">🎯</div>
+                    <h4>Héctor Alvarez</h4>
+                    <p class="role">Marketing Manager LATAM</p>
+                    <div class="responsibilities">
+                        <h5>✅ Responsabilidades</h5>
+                        <ul>
+                            <li>Gestión del equipo</li>
+                            <li>Presentaciones a hoteleros y liderazgo</li>
+                            <li>Estrategia LATAM</li>
+                            <li>Prompt Engineering y Automatizaciones</li>
+                            <li>Integración de IA</li>
+                            <li>Next Gen Loyalty Program</li>
+                            <li>MFT Updates</li>
+                            <li>Entrenamientos</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- ALEJANDRA -->
+                <div class="team-card">
+                    <div class="avatar">📣</div>
+                    <h4>Alejandra González</h4>
+                    <p class="role">Communication Specialist</p>
+                    <div class="responsibilities">
+                        <h5>✅ Sí va a hacer</h5>
+                        <ul>
+                            <li>Optimizar comunicaciones (Emisor, Receptor, Canal, Mensaje)</li>
+                            <li>PR - Operativa</li>
+                            <li>Comunicados internos y externos</li>
+                            <li>Newsletter promocionales para miembros BWR</li>
+                            <li>Participación en eventos (apoyo a Héctor)</li>
+                            <li>Participación en videos (a cámara)</li>
+                            <li>Soporte Management</li>
+                        </ul>
+                        <h5 style="color: var(--danger); margin-top: 1rem;">❌ Ya no va a hacer</h5>
+                        <ul>
+                            <li>Diseño de Newsletters</li>
+                            <li>Diseño de Invitaciones</li>
+                            <li>Diseño de Comunicaciones</li>
+                            <li>Relaciones Estratégicas</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- LARISSA -->
+                <div class="team-card">
+                    <div class="avatar">🌟</div>
+                    <h4>Larissa Dias</h4>
+                    <p class="role">Marketing Specialist</p>
+                    <div class="responsibilities">
+                        <h5>✅ Sí va a hacer</h5>
+                        <ul>
+                            <li>Influencers</li>
+                            <li>Artículos y Press Releases</li>
+                            <li>PR - Estrategia</li>
+                            <li>SEM (Google Ads, Expedia, etc.)</li>
+                            <li>Listing (SEO, GBP, Yext)</li>
+                            <li>Brasil Support</li>
+                            <li>Soporte Management (cuando Héctor ausente)</li>
+                            <li>Actualización de contenido en sitio web</li>
+                        </ul>
+                        <h5 style="color: var(--danger); margin-top: 1rem;">❌ Ya no va a hacer</h5>
+                        <ul>
+                            <li>Programación de contenido (Social Champ)</li>
+                            <li>Diseño Gráfico en general</li>
+                            <li>Copys en RRSS</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- PAULINA -->
+                <div class="team-card">
+                    <div class="avatar">🎬</div>
+                    <h4>Paulina Belmont</h4>
+                    <p class="role">Content Creator</p>
+                    <div class="responsibilities">
+                        <h5>✅ Sí va a hacer</h5>
+                        <ul>
+                            <li>Programación de RRSS (sin Social Champ)</li>
+                            <li>Copys in / Copy Out</li>
+                            <li>Videos Corporativos - Formato Largo</li>
+                            <li>TikToks</li>
+                            <li>Collaterals de Nuevas Aperturas</li>
+                            <li>Gestión de Presupuestos</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- VALERIA -->
+                <div class="team-card">
+                    <div class="avatar">🎨</div>
+                    <h4>Valeria Romero</h4>
+                    <p class="role">Diseño Gráfico</p>
+                    <div class="responsibilities">
+                        <h5>✅ Sí va a hacer</h5>
+                        <ul>
+                            <li>Brand Templates</li>
+                            <li>Newsletter (diseño)</li>
+                            <li>Diseño Editorial</li>
+                            <li>Stands</li>
+                            <li>Solicitudes Internas</li>
+                            <li>Revisión de uso correcto de marca</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <h3>🎯 Principio de Contacto Directo con Hoteles</h3>
+            <div class="callout callout-success">
+                <h4>✅ Nueva Política: Sin Triangulación</h4>
+                <p><strong>Las chicas deben poder tener contacto directo con los hoteles</strong> para resolver temas operativos sin necesidad de pasar todo por Héctor. Esto agiliza procesos y empodera al equipo.</p>
+                <p><strong>Héctor interviene solo en:</strong></p>
+                <ul>
+                    <li>Presentaciones de resultados a Dueños y Gerentes Generales</li>
+                    <li>Asesoría estratégica de marketing de alto nivel</li>
+                    <li>Escalamiento cuando el equipo no pudo resolver (ideal que nunca pase, pero hay que considerarlo)</li>
+                </ul>
+            </div>
+
+            <!-- FAQ EQUIPO -->
+            <h3>❓ FAQ: Estructura del Equipo</h3>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">¿Por qué están cambiando mis responsabilidades?</div>
+                    <div class="faq-answer">
+                        <p>La reestructuración tiene tres objetivos claros:</p>
+                        <ol>
+                            <li><strong>Maximizar talentos:</strong> Asignar tareas donde cada persona puede brillar más</li>
+                            <li><strong>Desarrollo profesional:</strong> Todos aprenderán nuevas habilidades valiosas para su carrera</li>
+                            <li><strong>Eficiencia operativa:</strong> Eliminar cuellos de botella y mejorar tiempos de entrega</li>
+                        </ol>
+                        <p>Es normal sentir incertidumbre, pero confía en el proceso. Recibirás todo el apoyo necesario para dominar tus nuevas responsabilidades.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">¿Qué pasa si no me siento preparado/a para mis nuevas tareas?</div>
+                    <div class="faq-answer">
+                        <p><strong>Es completamente normal.</strong> No esperamos que seas experto/a desde el día 1. Por eso tenemos:</p>
+                        <ul>
+                            <li><strong>Periodo de transición:</strong> 4-6 semanas con apoyo intensivo</li>
+                            <li><strong>Entrenamiento:</strong> Sesiones específicas para cada nueva responsabilidad</li>
+                            <li><strong>Buddy system:</strong> La persona que hacía esa tarea antes te acompañará</li>
+                            <li><strong>1:1s con Héctor:</strong> Para resolver dudas y dar feedback</li>
+                        </ul>
+                        <p>Si después de la transición sigues sintiéndote incómodo/a, lo conversaremos abiertamente.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">¿Puedo contactar directamente a los hoteles o necesito autorización de Héctor?</div>
+                    <div class="faq-answer">
+                        <p><strong>Sí, puedes y DEBES contactar directamente</strong> para temas operativos:</p>
+                        <ul>
+                            <li>Solicitar información para proyectos</li>
+                            <li>Coordinar sesiones de fotos/video</li>
+                            <li>Resolver dudas técnicas (ICE, GBP, contenido web)</li>
+                            <li>Dar seguimiento a entregas</li>
+                            <li>Comunicar status de proyectos</li>
+                        </ul>
+                        <p><strong>Solo necesitas involucrar a Héctor en:</strong></p>
+                        <ul>
+                            <li>Presentaciones formales de resultados</li>
+                            <li>Conversaciones estratégicas de alto nivel</li>
+                            <li>Escalamientos que no pudiste resolver</li>
+                            <li>Temas financieros o contractuales sensibles</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">¿Cómo sé si debo escalar un tema a Héctor?</div>
+                    <div class="faq-answer">
+                        <p>Escala cuando:</p>
+                        <ul>
+                            <li>Llevas >4 horas bloqueado/a y no puedes avanzar</li>
+                            <li>El hotel pide hablar con "el manager" o con Héctor específicamente</li>
+                            <li>Hay un problema que afecta múltiples hoteles</li>
+                            <li>Necesitas autorización para algo fuera de política</li>
+                            <li>Hay un conflicto que no puedes resolver</li>
+                            <li>Detectas algo que puede convertirse en crisis</li>
+                        </ul>
+                        <p>👉 Más detalles en la sección de <a href="#escalamientos">Escalamientos Anti-Cuellos</a></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: PROTOCOLO DE PRIORIDADES -->
+        <section id="prioridades" class="section">
+            <h2><span class="emoji">🔥</span> Protocolo de Prioridades en Planner</h2>
+            
+            <div class="callout callout-warning">
+                <h4>⚠️ Regla de Oro</h4>
+                <p><strong>TODO vive en Planner con etiqueta de prioridad.</strong> Si no está en Planner, no existe. Si no tiene prioridad, no se puede ejecutar.</p>
+            </div>
+
+            <p>El sistema de prioridades nos permite gestionar el caos de manera ordenada. Cada tarea en Planner DEBE tener una etiqueta de prioridad: P1, P2, P3 o P4.</p>
+
+            <div class="priority-grid">
+                <!-- P1 -->
+                <div class="priority-card p1">
+                    <h4>
+                        <span class="priority-badge p1">P1</span>
+                        🔥 Bomberazo
+                    </h4>
+                    <p><strong>Urgencia crítica</strong> que requiere atención inmediata</p>
+                    <h5>🎯 Características:</h5>
+                    <ul>
+                        <li><strong>Solo Héctor</strong> puede etiquetar P1</li>
+                        <li>Detiene TODO lo demás (P2/P3/P4)</li>
+                        <li>Requiere ejecución inmediata</li>
+                        <li>Se reporta avance cada 4-6 horas</li>
+                    </ul>
+                    <h5>📋 Ejemplos:</h5>
+                    <ul>
+                        <li>Crisis de reputación (review viral negativo)</li>
+                        <li>Emergencia de ocupación (hotel en riesgo)</li>
+                        <li>Error crítico en campaña activa</li>
+                        <li>Solicitud urgente de RR/Ron Pohl</li>
+                    </ul>
+                    <h5>⏱️ SLA:</h5>
+                    <ul>
+                        <li><strong>Ack:</strong> Inmediato (&lt;30 min)</li>
+                        <li><strong>Entrega:</strong> Según urgencia (2-48h)</li>
+                    </ul>
+                </div>
+
+                <!-- P2 -->
+                <div class="priority-card p2">
+                    <h4>
+                        <span class="priority-badge p2">P2</span>
+                        🗓️ Estratégico
+                    </h4>
+                    <p><strong>Tareas calendarizadas</strong> que mueven KPIs</p>
+                    <h5>🎯 Características:</h5>
+                    <ul>
+                        <li>Planeadas con anticipación</li>
+                        <li>Impactan métricas clave</li>
+                        <li>Tienen deadline específico</li>
+                        <li>Se ejecutan en orden de calendario</li>
+                    </ul>
+                    <h5>📋 Ejemplos:</h5>
+                    <ul>
+                        <li>Calendario de contenido mensual</li>
+                        <li>Newsletters programadas</li>
+                        <li>Campañas de marketing planeadas</li>
+                        <li>Reportes mensuales</li>
+                        <li>Onboarding de hoteles nuevos</li>
+                    </ul>
+                    <h5>⏱️ SLA:</h5>
+                    <ul>
+                        <li><strong>Ack:</strong> 24 horas</li>
+                        <li><strong>Entrega:</strong> Según proyecto (3-7 días típico)</li>
+                    </ul>
+                </div>
+
+                <!-- P3 -->
+                <div class="priority-card p3">
+                    <h4>
+                        <span class="priority-badge p3">P3</span>
+                        📥 Solicitudes
+                    </h4>
+                    <p><strong>Requests recurrentes</strong> vía Forms</p>
+                    <h5>🎯 Características:</h5>
+                    <ul>
+                        <li>Vienen de Forms de diseño/video/marketing</li>
+                        <li>Se ejecutan en orden de llegada (FIFO)</li>
+                        <li>Tienen SLA estándar por tipo</li>
+                        <li>Se batchean cuando es posible</li>
+                    </ul>
+                    <h5>📋 Ejemplos:</h5>
+                    <ul>
+                        <li>Flyers de eventos</li>
+                        <li>Invitaciones</li>
+                        <li>Collaterals varios</li>
+                        <li>Ediciones de foto/video simples</li>
+                        <li>Posts one-off de RRSS</li>
+                    </ul>
+                    <h5>⏱️ SLA:</h5>
+                    <ul>
+                        <li><strong>Ack:</strong> 24-48 horas</li>
+                        <li><strong>Entrega:</strong> 3-7 días (según tipo)</li>
+                    </ul>
+                </div>
+
+                <!-- P4 -->
+                <div class="priority-card p4">
+                    <h4>
+                        <span class="priority-badge p4">P4</span>
+                        💡 Proactivo
+                    </h4>
+                    <p><strong>Mejoras internas</strong> y optimización</p>
+                    <h5>🎯 Características:</h5>
+                    <ul>
+                        <li>No tienen deadline estricto</li>
+                        <li>Se ejecutan "cuando se pueda"</li>
+                        <li>Sprint mensual de mejora</li>
+                        <li>Iniciativas del equipo</li>
+                    </ul>
+                    <h5>📋 Ejemplos:</h5>
+                    <ul>
+                        <li>Crear templates nuevas</li>
+                        <li>Ordenar SharePoint</li>
+                        <li>Automatizar procesos</li>
+                        <li>Documentar aprendizajes</li>
+                        <li>Optimizar workflows</li>
+                    </ul>
+                    <h5>⏱️ SLA:</h5>
+                    <ul>
+                        <li><strong>Ack:</strong> N/A</li>
+                        <li><strong>Entrega:</strong> Flexible (sprint mensual)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>🔄 Flujo de Trabajo por Prioridad</h3>
+            <div class="process-flow">
+                <div class="process-step">
+                    <div class="step-number">🚨</div>
+                    <div class="step-content">
+                        <h4>Héctor etiqueta → Notificación Teams → Pausa P2/P3 → Ejecuta → Reporta avance</h4>
+                        <p>El equipo debe responder inmediatamente y priorizar sobre todo lo demás.</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">📅</div>
+                    <div class="step-content">
+                        <h4>Plan mensual → Producción → QA → Publica → Reporta KPI</h4>
+                        <p>Tareas planificadas que siguen su calendario natural con revisiones de calidad.</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">📨</div>
+                    <div class="step-content">
+                        <h4>Ingesta por Forms → Orden de llegada → Produce → Entrega</h4>
+                        <p>Solicitudes que se procesan en cola FIFO (First In, First Out).</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">🛠️</div>
+                    <div class="step-content">
+                        <h4>"Cuando se pueda" → Sprint mensual de mejora</h4>
+                        <p>Mejoras que se implementan en los huecos entre proyectos o en sprint dedicado.</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3>⚠️ Reglas de Conflicto de Prioridades</h3>
+            <div class="callout callout-danger">
+                <h4>🚨 ¿Qué hago si tengo múltiples P2 o P3 al mismo tiempo?</h4>
+                <ol>
+                    <li><strong>P2 vs P2:</strong> Pregunta a Héctor cuál va primero (típicamente: el de deadline más cercano)</li>
+                    <li><strong>P3 vs P3:</strong> Siempre FIFO (primero que llegó, primero que sale)</li>
+                    <li><strong>P2 vs P3:</strong> P2 gana SIEMPRE</li>
+                    <li><strong>P1 activo:</strong> TODO lo demás se pausa, sin excepciones</li>
+                </ol>
+            </div>
+
+            <h3>📊 Visibilidad de Prioridades</h3>
+            <p>En Planner, las prioridades se ven así:</p>
+            <ul>
+                <li><strong>P1:</strong> Etiqueta roja "🔥 P1 - Bomberazo"</li>
+                <li><strong>P2:</strong> Etiqueta naranja "🗓️ P2 - Estratégico"</li>
+                <li><strong>P3:</strong> Etiqueta azul "📥 P3 - Solicitudes"</li>
+                <li><strong>P4:</strong> Etiqueta verde "💡 P4 - Proactivo"</li>
+            </ul>
+
+            <!-- FAQ PRIORIDADES -->
+            <h3>❓ FAQ: Prioridades</h3>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">¿Por qué solo Héctor puede etiquetar P1?</div>
+                    <div class="faq-answer">
+                        <p>Porque P1 <strong>detiene todo el trabajo del equipo</strong> y debe reservarse solo para verdaderas emergencias. Si cualquiera pudiera etiquetar P1, perderíamos la capacidad de distinguir lo urgente de lo importante.</p>
+                        <p><strong>Si crees que algo es P1:</strong></p>
+                        <ol>
+                            <li>Manda mensaje directo a Héctor en Teams</li>
+                            <li>Explica brevemente por qué crees que es P1</li>
+                            <li>Héctor evaluará y etiquetará si procede</li>
+                        </ol>
+                        <p>En 95% de los casos, será P2 con deadline agresivo, no P1 real.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">¿Puedo cambiar la prioridad de una tarea después de creada?</div>
+                    <div class="faq-answer">
+                        <p>Depende:</p>
+                        <ul>
+                            <li><strong>Subir de P3 a P2:</strong> Sí, si hay justificación (comunica con el equipo)</li>
+                            <li><strong>Bajar de P2 a P3:</strong> Sí, si cambian circunstancias (documenta el por qué)</li>
+                            <li><strong>Cualquier cambio a P1:</strong> Solo Héctor</li>
+                            <li><strong>Bajar de P1:</strong> Solo Héctor (cuando ya no es emergencia)</li>
+                        </ul>
+                        <p>Cualquier cambio de prioridad debe tener una nota en Planner explicando el motivo.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">¿Qué pasa si un hotel dice que "todo es urgente"?</div>
+                    <div class="faq-answer">
+                        <p><strong>Educar al hotel sobre el sistema de prioridades:</strong></p>
+                        <ol>
+                            <li>Explica que tenemos un proceso para garantizar calidad</li>
+                            <li>Pregunta cuál es el deadline real (no "lo antes posible")</li>
+                            <li>Si es <strong>verdaderamente</strong> urgente con impacto de negocio, escala a Héctor</li>
+                            <li>Si es "quiero que lo hagas primero porque sí", explica que hay cola y daremos fecha realista</li>
+                        </ol>
+                        <p><strong>Frase clave para usar:</strong> "Entiendo que es importante para ti. Déjame revisar nuestra carga de trabajo y te confirmo en [X horas] cuándo podemos entregarte con la calidad que mereces."</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">¿Se pueden batchear tareas P3?</div>
+                    <div class="faq-answer">
+                        <p><strong>Sí, y es recomendado.</strong> Por ejemplo:</p>
+                        <ul>
+                            <li>Si tienes 5 solicitudes de flyers similares → házblos todos en una sesión</li>
+                            <li>Si hay múltiples ediciones de foto → procésalas por lote</li>
+                            <li>Si son varios posts de RRSS → créalos juntos</li>
+                        </ul>
+                        <p><strong>Beneficios del batching:</strong></p>
+                        <ul>
+                            <li>Menos cambios de contexto = más eficiencia</li>
+                            <li>Consistencia en el output</li>
+                            <li>Ahorro de tiempo en setup/cierre</li>
+                        </ul>
+                        <p><strong>PERO:</strong> Respeta el orden FIFO. Si el flyer #1 llegó el lunes y el #5 el jueves, entregas en ese orden aunque los hayas hecho todos juntos.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: SLAs Y TIEMPOS -->
+        <section id="slas" class="section">
+            <h2><span class="emoji">⏱️</span> SLAs y Tiempos de Respuesta</h2>
+            
+            <div class="callout callout-info">
+                <h4>📐 Definiciones Clave</h4>
+                <p><strong>Ack (Acknowledgment):</strong> Tiempo máximo para <u>confirmar</u> que viste la solicitud, la priorizaste y la asignaste en Planner.</p>
+                <p><strong>Entrega:</strong> Tiempo máximo para <u>producir y entregar</u> el producto final / activación.</p>
+                <p><strong>Días hábiles vs naturales:</strong> Siempre hábiles EXCEPTO cuando se especifique "naturales" explícitamente.</p>
+            </div>
+
+            <h3>📊 Tabla Maestra de SLAs</h3>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tipo de Proyecto</th>
+                            <th>Prioridad</th>
+                            <th>Ack</th>
+                            <th>Entrega</th>
+                            <th>Notas</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- DISEÑO -->
+                        <tr>
+                            <td><strong>Flyer/Invitación simple</strong></td>
+                            <td>P3</td>
+                            <td>24-48h</td>
+                            <td>3-5 días</td>
+                            <td>Con contenido listo</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Flyer complejo</strong></td>
+                            <td>P3</td>
+                            <td>24-48h</td>
+                            <td>5-7 días</td>
+                            <td>Múltiples revisiones</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Newsletter (diseño)</strong></td>
+                            <td>P2</td>
+                            <td>24h</td>
+                            <td>5-7 días</td>
+                            <td>Con contenido aprobado</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Stand/Banner físico</strong></td>
+                            <td>P2</td>
+                            <td>24h</td>
+                            <td>7-10 días</td>
+                            <td>+tiempo de producción externa</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Collateral nueva apertura</strong></td>
+                            <td>P2</td>
+                            <td>24h</td>
+                            <td>7-10 días</td>
+                            <td>Requiere aprobación Marcelo</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Presentación PPT urgente</strong></td>
+                            <td>P2</td>
+                            <td>24h</td>
+                            <td>24-48h</td>
+                            <td>&lt;10 slides con contenido listo</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Presentación PPT normal</strong></td>
+                            <td>P2</td>
+                            <td>24h</td>
+                            <td>3-5 días</td>
+                            <td>10-20 slides</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Presentación PPT compleja</strong></td>
+                            <td>P2</td>
+                            <td>24h</td>
+                            <td>7 días</td>
+                            <td>&gt;20 slides o contenido por definir</td>
+                        </tr>
+                        <!-- VIDEO -->
+                        <tr>
+                            <td><strong>Video simple (1 clip)</strong></td>
+                            <td>P3</td>
+                            <td>24-48h</td>
+                            <td>3-5 días</td>
+                            <td>Sin B-roll, solo corte/música</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Video estándar</strong></td>
+                            <td>P2/P3</td>
+                            <td>24-48h</td>
+                            <td>5-7 días</td>
+                            <td>Con B-roll y edición media</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Video corporativo</strong></td>
+                            <td>P2</td>
+                            <td>24h</td>
+                            <td>10-14 días</td>
+                            <td>Incluye grabación, script, aprobaciones</td>
+                        </tr>
+                        <tr>
+                            <td><strong>TikTok (batching)</strong></td>
+                            <td>P2</td>
+                            <td>24h</td>
+                            <td>2-3 días</td>
+                            <td>Por lote de 5-10 videos</td>
+                        </tr>
+                        <!-- SOCIAL MEDIA -->
+                        <tr>
+                            <td><strong>Post RRSS one-off</strong></td>
+                            <td>P3</td>
+                            <td>24-48h</td>
+                            <td>24-72h</td>
+                            <td>Si hay visual listo</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Calendario mensual RRSS</strong></td>
+                            <td>P2</td>
+                            <td>N/A</td>
+                            <td>7 días antes de mes</td>
+                            <td>Sale de Social Media Brainstorming</td>
+                        </tr>
+                        <!-- PR & COMUNICACIONES -->
+                        <tr>
+                            <td><strong>Comunicado interno</strong></td>
+                            <td>P2</td>
+                            <td>24h</td>
+                            <td>3-5 días</td>
+                            <td>Aprobación de Héctor</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Press release</strong></td>
+                            <td>P2</td>
+                            <td>24h</td>
+                            <td>5-7 días</td>
+                            <td>Con revisión y aprobaciones</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Artículo blog/web</strong></td>
+                            <td>P2</td>
+                            <td>24h</td>
+                            <td>7-10 días</td>
+                            <td>Incluye SEO y aprobaciones</td>
+                        </tr>
+                        <!-- SEM -->
+                        <tr>
+                            <td><strong>Campaña Google Ads</strong></td>
+                            <td>P2</td>
+                            <td>24h</td>
+                            <td>10-14 días</td>
+                            <td>Depende de Nodo 5</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Expedia Travel Ads (nuevo)</strong></td>
+                            <td>P2</td>
+                            <td>24h</td>
+                            <td>5-7 días</td>
+                            <td>Verificación de perfil</td>
+                        </tr>
+                        <!-- SEO & LISTING -->
+                        <tr>
+                            <td><strong>Actualización GBP</strong></td>
+                            <td>P3</td>
+                            <td>24-48h</td>
+                            <td>2-3 días</td>
+                            <td>Cambios simples</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Perfil Yext completo</strong></td>
+                            <td>P2</td>
+                            <td>24h</td>
+                            <td>5-7 días</td>
+                            <td>Hotel nuevo</td>
+                        </tr>
+                        <!-- ONBOARDING -->
+                        <tr>
+                            <td><strong>Onboarding hotel nuevo</strong></td>
+                            <td>P2</td>
+                            <td>24h</td>
+                            <td>30-45 días</td>
+                            <td>Proceso completo (10 etapas)</td>
+                        </tr>
+                        <!-- EMERGENCIAS -->
+                        <tr>
+                            <td><strong>Protocolo Emergencia (P1)</strong></td>
+                            <td>P1</td>
+                            <td>&lt;30 min</td>
+                            <td>72h (Quick Wins)</td>
+                            <td>Monitoreo diario 7 días</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>🎯 Cómo Cumplir SLAs Consistentemente</h3>
+            <div class="callout callout-success">
+                <h4>✅ Best Practices</h4>
+                <ul>
+                    <li><strong>Buffer time:</strong> Si prometes 5 días, planea terminarlo en 4 (por si hay imprevistos)</li>
+                    <li><strong>Batching:</strong> Agrupa tareas similares para ser más eficiente</li>
+                    <li><strong>Bloques de tiempo:</strong> Dedica bloques específicos del día a cada tipo de tarea</li>
+                    <li><strong>Comunicación proactiva:</strong> Si ves que no vas a cumplir, avisa con 24h de anticipación mínimo</li>
+                    <li><strong>Define DoD (Definition of Done):</strong> Antes de empezar, aclara qué significa "terminado" para evitar sorpresas</li>
+                </ul>
+            </div>
+
+            <h3>⚠️ Excepciones a los SLAs</h3>
+            <div class="callout callout-warning">
+                <h4>🚨 Cuándo los SLAs NO aplican</h4>
+                <ul>
+                    <li><strong>Información incompleta:</strong> Si el hotel/solicitante no da todo lo necesario, el timer se pausa</li>
+                    <li><strong>Aprobaciones pendientes:</strong> Si estamos esperando aprobación de Marcelo, RR, etc., el SLA se extiende</li>
+                    <li><strong>Dependencias externas:</strong> Si dependemos de terceros (agencias, proveedores), se ajusta el timeline</li>
+                    <li><strong>Cambios de scope:</strong> Si cambian los requerimientos a mitad de proyecto, se renegocia deadline</li>
+                    <li><strong>Periodos vacacionales:</strong> Diciembre y Semana Santa tienen SLAs extendidos (+50%)</li>
+                </ul>
+                <p><strong>Importante:</strong> Siempre documenta en Planner por qué el SLA no aplica y da nuevo deadline estimado.</p>
+            </div>
+
+            <h3>📈 Tracking de SLAs</h3>
+            <p>Cada mes revisamos en el Monthly Report:</p>
+            <ul>
+                <li>% de Ack on-time</li>
+                <li>% de Entregas on-time</li>
+                <li>Tiempo promedio de entrega por tipo de proyecto</li>
+                <li>Razones de retrasos (para mejorar procesos)</li>
+            </ul>
+
+            <!-- FAQ SLAs -->
+            <h3>❓ FAQ: SLAs</h3>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">¿Qué pasa si no puedo cumplir un SLA?</div>
+                    <div class="faq-answer">
+                        <p><strong>Lo peor que puedes hacer es no decir nada y esperar a que pase el deadline.</strong></p>
+                        <p><strong>El proceso correcto:</strong></p>
+                        <ol>
+                            <li>En cuanto detectes que vas atrasado (idealmente 24-48h antes del deadline), avisa</li>
+                            <li>Explica brevemente la razón del retraso</li>
+                            <li>Da un nuevo deadline realista con buffer</li>
+                            <li>Si es un hotel, comunica proactivamente con ellos (no esperes a que pregunten)</li>
+                            <li>Documenta en Planner la razón y nuevo deadline</li>
+                        </ol>
+                        <p>No es un error no cumplir un SLA si comunicas con tiempo. El error es no comunicar.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">¿Los SLAs empiezan desde que llega la solicitud o desde que la veo?</div>
+                    <div class="faq-answer">
+                        <p><strong>Desde que llega la solicitud</strong>, NO desde que la ves.</p>
+                        <p>Por eso es crítico:</p>
+                        <ul>
+                            <li>Tener notificaciones activadas de Planner y Forms</li>
+                            <li>Revisar Planner al menos 2 veces al día (mañana y tarde)</li>
+                            <li>Dar Ack rápido aunque no vayas a ejecutar ese día</li>
+                        </ul>
+                        <p><strong>Excepción:</strong> Si estás de vacaciones o fuera de oficina y tu respaldo no dio Ack, el timer empieza cuando regresas. Por eso siempre debe haber respaldo claro.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Si el hotel entrega información incompleta, ¿se extiende el SLA automáticamente?</div>
+                    <div class="faq-answer">
+                        <p><strong>Sí, PERO debes documentarlo.</strong></p>
+                        <p><strong>Proceso:</strong></p>
+                        <ol>
+                            <li>Identifica exactamente qué falta (sé específico)</li>
+                            <li>Manda correo/mensaje al hotel listando lo que necesitas</li>
+                            <li>En Planner, agrega nota: "SLA pausado - esperando [X,Y,Z] del hotel desde [fecha]"</li>
+                            <li>Da seguimiento cada 48-72h si no responden</li>
+                            <li>Una vez recibas la info completa, calcula nuevo deadline desde ese momento</li>
+                        </ol>
+                        <p><strong>Tip pro:</strong> En tu primer mensaje al hotel, lista TODA la información que necesitas para evitar idas y vueltas.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">¿Cómo manejo solicitudes "para ayer"?</div>
+                    <div class="faq-answer">
+                        <p><strong>Educación + Realismo:</strong></p>
+                        <ol>
+                            <li><strong>No prometas lo imposible.</strong> Es mejor decir "no puedo" que fallar después</li>
+                            <li>Explica cuál es el SLA estándar para ese tipo de proyecto</li>
+                            <li>Pregunta cuál es el deadline REAL (no "lo antes posible")</li>
+                            <li>Evalúa si puedes hacerlo más rápido SIN sacrificar calidad de otros proyectos</li>
+                            <li>Si es genuinamente urgente con impacto de negocio, escala a Héctor para evaluar como P1</li>
+                        </ol>
+                        <p><strong>Frase clave:</strong> "Entiendo que es urgente. Para darte algo con la calidad que esperas, necesito [X días]. Si es absolutamente crítico, déjame escalar con Héctor para ver si podemos priorizar, pero eso implicaría pausar otros proyectos. ¿Es ese el caso?"</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: SOCIAL MEDIA -->
+        
+
+        <!-- ESCALAMIENTO -->
+        <section id="escalamientos" class="section">
+            <h2>🔔 Protocolo de Escalamiento</h2>
+            <p>Los cuellos de botella matan la agilidad. Este protocolo existe para que <strong>nadie se quede atorado esperando</strong>.</p>
+
+            <h3>Cuándo escalar</h3>
+            <ul>
+                <li>Han pasado <strong>24 horas</strong> desde que pediste aprobación/input y no tienes respuesta</li>
+                <li>El SLA está en riesgo y necesitas ayuda</li>
+                <li>Hay un conflicto de prioridades y no sabes cuál hacer primero</li>
+                <li>Una solicitud no tiene suficiente información y el solicitante no responde</li>
+                <li>Detectas un problema que puede impactar a otros hoteles/áreas</li>
+            </ul>
+
+            <h3>Cómo escalar correctamente</h3>
+            <div class="callout callout-success">
+                <h4>✅ Escalamiento efectivo incluye:</h4>
+                <ol>
+                    <li><strong>Contexto:</strong> Qué está pasando</li>
+                    <li><strong>Impacto:</strong> Qué pasa si no se resuelve</li>
+                    <li><strong>Intentos previos:</strong> Qué ya intentaste</li>
+                    <li><strong>Ask específico:</strong> Qué necesitas que pase</li>
+                </ol>
+            </div>
+
+            <h3>Cadena de escalamiento</h3>
+            <div class="process-flow">
+                <div class="process-step">
+                    <div class="step-number">✅</div>
+                    <div class="step-content">
+                        <h4>Nivel 1: Peer to Peer</h4>
+                        <p>Pregunta a un compañero de tu área primero</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">✍️</div>
+                    <div class="step-content">
+                        <h4>Nivel 2: Héctor</h4>
+                        <p>Si el tema impacta workflows o necesitas decisión directiva</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">✍️</div>
+                    <div class="step-content">
+                        <h4>Nivel 3: Richard / RR</h4>
+                        <p>Solo para temas estratégicos de alto impacto (Héctor te dirá)</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="callout callout-protip">
+                <h4>📌 ProTip</h4>
+                <p>Escalar NO es ser débil. Es ser responsable. Un problema de 1 hora que no escalas puede convertirse en un problema de 1 semana.</p>
+            </div>
+        </section>
+
+        <section id="social" class="section">
+            <h2><span class="emoji">📱</span> Redes Sociales</h2>
+            
+            <div class="callout callout-info">
+                <h4>🔄 Cambio Importante: Ya NO usamos Social Champ</h4>
+                <p>La programación de contenido ahora es **nativa** en cada plataforma. Paulina es la responsable de programar contenido directamente en Facebook, Instagram, TikTok y LinkedIn.</p>
+            </div>
+
+            <h3>📅 Calendario Editorial</h3>
+            <p>El calendario se crea en la reunión mensual de <strong>Social Media Brainstorming</strong> (ver sección de Reuniones).</p>
+
+            <h4>Estructura del Calendario:</h4>
+            <ul>
+                <li><strong>Frecuencia:</strong> Mensual (se arma todo el mes siguiente)</li>
+                <li><strong>Plataformas:</strong> Facebook, Instagram, TikTok, LinkedIn</li>
+                <li><strong>Marcas:</strong> Best Western LATAM y WH (Worldwide Hotels) LATAM + Brasil</li>
+                <li><strong>Formato:</strong> Google Sheets con columnas: Fecha | Plataforma | Marca | Tema | Copy | Visual | Estado</li>
+            </ul>
+
+            <h3>🎬 Proceso de Creación y Publicación</h3>
+            <div class="process-flow">
+                <div class="process-step">
+                    <div class="step-number">💡</div>
+                    <div class="step-content">
+                        <h4>Brainstorming Session</h4>
+                        <p>Todo el equipo propone ideas basadas en tendencias, efemérides, objetivos del mes</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">✍️</div>
+                    <div class="step-content">
+                        <h4>Paulina: Copys</h4>
+                        <p>Escribe todos los copys del mes (Copy In = contenido que recibimos de hoteles | Copy Out = lo que publicamos)</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">🎨</div>
+                    <div class="step-content">
+                        <h4>Valeria: Visuales (si aplica)</h4>
+                        <p>Crea gráficos/diseños necesarios que no sean foto/video directo del hotel</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">👀</div>
+                    <div class="step-content">
+                        <h4>Revisión y Aprobación</h4>
+                        <p>Héctor revisa calendario completo antes de ejecución</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">📱</div>
+                    <div class="step-content">
+                        <h4>Programación Nativa</h4>
+                        <p>Paulina programa directamente en cada plataforma durante la última semana del mes</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3>💰 Boosting & Paid Social</h3>
+            <div class="callout callout-success">
+                <h4>💵 Presupuesto 2026</h4>
+                <p><strong>USD $1,500/mes</strong> corporativo LATAM para Meta + TikTok</p>
+                <p><strong>Larissa recomienda</strong> qué contenido boostear → <strong>Héctor aprueba</strong> (transición a autonomía)</p>
+            </div>
+
+            <h4>Criterios para Seleccionar Contenido a Boostear:</h4>
+            <div class="checklist">
+                <li>Alto alcance orgánico (top 20% del mes)</li>
+                <li>Engagement rate superior al promedio</li>
+                <li>Comentarios de calidad (no solo emojis)</li>
+                <li>Clics al perfil o link</li>
+                <li>Nuevos seguidores generados</li>
+                <li>Watch time alto (para videos)</li>
+            </div>
+
+            <p><strong>IMPORTANTE:</strong> No usar Social Champ para métricas. Usar métricas nativas de cada plataforma.</p>
+
+            <h3>📊 Métricas y KPIs</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Métrica</th>
+                        <th>Objetivo Mensual</th>
+                        <th>Frecuencia de Review</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Alcance Total</td>
+                        <td>+15% vs mes anterior</td>
+                        <td>Semanal</td>
+                    </tr>
+                    <tr>
+                        <td>Engagement Rate</td>
+                        <td>&gt;3% por post</td>
+                        <td>Semanal</td>
+                    </tr>
+                    <tr>
+                        <td>Nuevos Seguidores</td>
+                        <td>+500/mes (total de plataformas)</td>
+                        <td>Mensual</td>
+                    </tr>
+                    <tr>
+                        <td>CTR (Click Through Rate)</td>
+                        <td>&gt;1.5%</td>
+                        <td>Por campaña boosted</td>
+                    </tr>
+                    <tr>
+                        <td>ROAS (Paid)</td>
+                        <td>&gt;3:1</td>
+                        <td>Mensual</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- FAQ SOCIAL MEDIA -->
+            <h3>❓ FAQ: Redes Sociales</h3>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">¿Por qué dejamos de usar Social Champ?</div>
+                    <div class="faq-answer">
+                        <p>Razones principales:</p>
+                        <ul>
+                            <li>Métricas de Social Champ no coincidían con las nativas (diferencias de hasta 30%)</li>
+                            <li>Limitaciones en formatos (especialmente TikTok)</li>
+                            <li>Programación nativa tiene mejores resultados de alcance orgánico</li>
+                            <li>Ahorro de costo de licencia</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">¿Qué diferencia hay entre "Copy In" y "Copy Out"?</div>
+                    <div class="faq-answer">
+                        <p><strong>Copy In:</strong> Contenido que recibimos de los hoteles (fotos, videos, textos). Puede ser de baja calidad o no optimizado.</p>
+                        <p><strong>Copy Out:</strong> Lo que realmente publicamos después de editar, optimizar y adaptar al tono de BWH.</p>
+                        <p>Paulina es responsable de transformar Copy In en Copy Out de calidad.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: DISEÑO GRÁFICO -->
+        <section id="diseno" class="section">
+            <h2><span class="emoji">🎨</span> Diseño Gráfico</h2>
+            
+            <h3>👥 Responsables</h3>
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="avatar">VR</div>
+                    <h4>Valeria Romero</h4>
+                    <p class="role">Diseñadora Gráfica Senior</p>
+                    <div class="responsibilities">
+                        <h5>Responsabilidades:</h5>
+                        <ul>
+                            <li>Diseño gráfico corporativo</li>
+                            <li>Materiales impresos y collaterals</li>
+                            <li>Brand consistency</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="avatar">PB</div>
+                    <h4>Paulina Belmont</h4>
+                    <p class="role">Diseñadora Digital</p>
+                    <div class="responsibilities">
+                        <h5>Responsabilidades:</h5>
+                        <ul>
+                            <li>Diseño digital y web</li>
+                            <li>Contenido para redes sociales</li>
+                            <li>Templates y assets digitales</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <h2><span class="emoji">🎨</span> Diseño Gráfico</h2>
+            
+            <div class="callout callout-info">
+                <h4>👩‍🎨 Responsable: Valeria Romero</h4>
+                <p>Todas las solicitudes de diseño gráfico pasan por Valeria, quien vela por la consistencia de marca.</p>
+            </div>
+
+            <h3>📝 Proceso de Solicitud de Diseño</h3>
+            <div class="process-flow">
+                <div class="process-step">
+                    <div class="step-number">📝</div>
+                    <div class="step-content">
+                        <h4>Llenar Form de Diseño</h4>
+                        <p>Ubicación: <code>Forms > Solicitud de Diseño Gráfico</code></p>
+                        <p>Campos: Tipo de diseño, objetivo, audiencia, deadline, contenido/textos, referencia visual, archivos adjuntos</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">⚙️</div>
+                    <div class="step-content">
+                        <h4>Power Automate → Planner</h4>
+                        <p>El formulario crea automáticamente una tarea P3 en Planner asignada a Valeria</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">✅</div>
+                    <div class="step-content">
+                        <h4>Valeria: Ack 24-48h</h4>
+                        <p>Confirma recepción, valida información completa, da fecha de entrega</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">🎨</div>
+                    <div class="step-content">
+                        <h4>Producción</h4>
+                        <p>Valeria crea diseño siguiendo brand guidelines de BWH</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">👀</div>
+                    <div class="step-content">
+                        <h4>Primera Revisión</h4>
+                        <p>Si es collateral de nueva apertura o material importante → Aprobación de Marcelo (QA)</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">📦</div>
+                    <div class="step-content">
+                        <h4>Entrega Final</h4>
+                        <p>Archivos en <code>Artes Finales</code> SharePoint + notificación al solicitante</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3>🎨 Tipos de Diseño que Hace Valeria</h3>
+            <div class="tags">
+                <span class="tag">Brand Templates</span>
+                <span class="tag">Newsletter (diseño)</span>
+                <span class="tag">Diseño Editorial</span>
+                <span class="tag">Stands</span>
+                <span class="tag">Solicitudes Internas</span>
+                <span class="tag">Flyers</span>
+                <span class="tag">Invitaciones</span>
+                <span class="tag">Collaterals</span>
+                <span class="tag">Presentaciones</span>
+            </div>
+
+            <h3>✅ Revisión de Uso Correcto de Marca</h3>
+            <div class="callout callout-warning">
+                <h4>🔍 Valeria es la Guardian de la Marca</h4>
+                <p>Antes de publicar CUALQUIER material visual externo, Valeria debe revisarlo para validar:</p>
+                <div class="checklist">
+                    <li>Uso correcto del logo (versión, tamaño, clearspace)</li>
+                    <li>Paleta de colores corporativa</li>
+                    <li>Tipografías autorizadas</li>
+                    <li>Calidad de imágenes</li>
+                    <li>Alineación general con brand guidelines</li>
+                </div>
+            </div>
+
+            <h3>📁 Rutas de SharePoint</h3>
+            <ul>
+                <li><strong>Artes Finales:</strong> <code>Documentos/Materiales de Marketing/Diseño Gráfico/Solicitudes de Diseño/Artes Finales</code></li>
+                <li><strong>Templates:</strong> <code>Documentos/Materiales de Marketing/Diseño Gráfico/Templates</code></li>
+                <li><strong>Brand Guidelines:</strong> <code>Documentos/Materiales de Marketing/Brand Guidelines</code></li>
+            </ul>
+
+            <h3>❓ FAQ: Diseño</h3>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">¿Puedo hacer diseños yo mismo/a si sé usar Canva?</div>
+                    <div class="faq-answer">
+                        <p><strong>Solo si es un borrador interno rápido.</strong> Todo lo que vaya hacia afuera (hoteles, clientes, público) DEBE pasar por Valeria.</p>
+                        <p><strong>Por qué:</strong></p>
+                        <ul>
+                            <li>Consistencia de marca a nivel corporativo</li>
+                            <li>Calidad profesional garantizada</li>
+                            <li>Evitamos usar versiones incorrectas de logos o colores</li>
+                            <li>Valeria tiene licencias y assets que tú tal vez no</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">¿Qué pasa si necesito algo super urgente y Valeria está saturada?</div>
+                    <div class="faq-answer">
+                        <p><strong>Proceso:</strong></p>
+                        <ol>
+                            <li>Pregunta a Valeria si puede priorizar (puede pausar P3s para atender P2 urgente)</li>
+                            <li>Si definitivamente no puede, escala a Héctor</li>
+                            <li>Héctor evalúa si es realmente urgente o si puede esperar</li>
+                            <li>Si es P1 real, se pausa todo y Valeria atiende (o Héctor busca solución externa)</li>
+                        </ol>
+                        <p>⚠️ No saltarse a Valeria y hacer el diseño tú mismo sin aprobación. Eso genera retrabajo.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: VIDEO -->
+        <section id="video" class="section">
+            <h2><span class="emoji">🎥</span> Producción de Video</h2>
+            
+            <div class="callout callout-info">
+                <h4>🎬 Responsable: Paulina Belmont</h4>
+                <p>Paulina maneja toda la producción de video: corporativos largos, TikToks, ediciones, motion graphics, etc.</p>
+            </div>
+
+            <h3>🎞️ Tipos de Video</h3>
+            <div class="priority-grid">
+                <div class="priority-card p2">
+                    <h4>Videos Corporativos - Formato Largo</h4>
+                    <p><strong>Duración:</strong> 1-5 minutos</p>
+                    <p><strong>Uso:</strong> Presentaciones, onboarding, comunicados importantes</p>
+                    <p><strong>SLA:</strong> 10-14 días</p>
+                </div>
+                <div class="priority-card p2">
+                    <h4>TikToks</h4>
+                    <p><strong>Duración:</strong> 15-60 segundos</p>
+                    <p><strong>Uso:</strong> RRSS, tendencias, contenido viral</p>
+                    <p><strong>SLA:</strong> 2-3 días (batching 5-10 videos)</p>
+                </div>
+                <div class="priority-card p3">
+                    <h4>Ediciones Simples</h4>
+                    <p><strong>Duración:</strong> Variable</p>
+                    <p><strong>Uso:</strong> Cortes, música, textos básicos</p>
+                    <p><strong>SLA:</strong> 3-5 días</p>
+                </div>
+                <div class="priority-card p2">
+                    <h4>Collaterals Nuevas Aperturas</h4>
+                    <p><strong>Duración:</strong> 1-2 minutos</p>
+                    <p><strong>Uso:</strong> Lanzamiento de hoteles nuevos</p>
+                    <p><strong>SLA:</strong> 7-10 días</p>
+                </div>
+                <div class="priority-card p2">
+                    <h4>Videos NewsNow y Sales Recap</h4>
+                    <p><strong>Duración:</strong> 90 segundos</p>
+                    <p><strong>Uso:</strong> Comunicación con hoteleros</p>
+                    <p><strong>SLA:</strong> 2-3 días</p>
+                </div>
+                </div>
+
+            <h3>🎬 Proceso de Producción de Video</h3>
+            <div class="process-flow">
+                <div class="process-step">
+                    <div class="step-number">📋</div>
+                    <div class="step-content">
+                        <h4>Brief & Concepto</h4>
+                        <p>Definir objetivo, audiencia, mensaje clave, duración, tono</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">✍️</div>
+                    <div class="step-content">
+                        <h4>Script / Storyboard</h4>
+                        <p>Para videos complejos, escribir guión y planear tomas</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">📁</div>
+                    <div class="step-content">
+                        <h4>Recolección de Assets</h4>
+                        <p>Solicitar B-roll, fotos, logos, música, voz en off si aplica</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">🎬</div>
+                    <div class="step-content">
+                        <h4>Edición</h4>
+                        <p>Cortar, secuenciar, agregar música, textos, transiciones, color grading</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">👀</div>
+                    <div class="step-content">
+                        <h4>Revisión Interna</h4>
+                        <p>Héctor y/o Alejandra revisan antes de entregar</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">🔧</div>
+                    <div class="step-content">
+                        <h4>Ajustes y Entrega Final</h4>
+                        <p>Máximo 2 rondas de ajustes. Exportar en formatos necesarios</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3>🎥 Herramientas y Equipo</h3>
+            <ul>
+                <li><strong>Edición principal:</strong> CapCut Pro y Premiere</li>
+                <li><strong>Grabación:</strong> Cámara EOS R50 y/o iPhone + trípode + iluminación portátil</li>
+                <li><strong>Stock footage:</strong> Adobe Stock, Canva, Banco de imágenes interno</li>
+            </ul>
+
+            <h3>📊 Métricas de Video</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Métrica</th>
+                        <th>Objetivo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Watch Time (promedio)</td>
+                        <td>&gt;60% del video</td>
+                    </tr>
+                    <tr>
+                        <td>Engagement Rate</td>
+                        <td>&gt;5%</td>
+                    </tr>
+                    <tr>
+                        <td>Shares</td>
+                        <td>&gt;2% de las vistas</td>
+                    </tr>
+                    <tr>
+                        <td>Comentarios positivos</td>
+                        <td>&gt;80% positivos</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>❓ FAQ: Video</h3>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">¿Qué es B-roll y por qué lo necesitamos?</div>
+                    <div class="faq-answer">
+                        <p><strong>B-roll:</strong> Material de video secundario que complementa la narrativa principal.</p>
+                        <p><strong>Ejemplo:</strong> Si estás haciendo un video sobre un hotel, el A-roll podría ser el GM hablando a cámara, y el B-roll serían tomas del lobby, habitaciones, piscina, etc.</p>
+                        <p><strong>Por qué lo necesitamos:</strong> Hace videos más dinámicos, mantiene atención, ilustra lo que se dice.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: BW NEWSNOW -->
+        <section id="newsnow" class="section">
+            <h2><span class="emoji">📰</span> BW NewsNow</h2>
+            
+            <div class="callout callout-calendar">
+                <h4>📅 Newsletter Mensual Corporativo</h4>
+                <p>Comunicado interno que recopila logros, noticias y updates de toda la operación LATAM.</p>
+                <p><strong>Responsable:</strong> Alejandra González</p>
+            </div>
+
+            <h3>🔄 Proceso COMPLETO con Power Automate</h3>
+            <div class="process-flow">
+                <div class="process-step">
+                    <div class="step-number">📅</div>
+                    <div class="step-content">
+                        <h4>Día 20 de cada mes: Envío Automático de Solicitud</h4>
+                        <p><strong>Power Automate:</strong> Recurrencia mensual día 20 → Envía correo electrónico a responsables de cada área solicitando información para el NewsNow</p>
+                        <p><strong>Deadline para responder:</strong> 5 días naturales (día 25)</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">📝</div>
+                    <div class="step-content">
+                        <h4>Recopilación de Información (Día 20-25)</h4>
+                        <p>Los responsables llenan el <strong>formulario de Forms</strong> con información de su área</p>
+                        <p><strong>Si NO responden:</strong> Power Automate envía recordatorio automático</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">✏️</div>
+                    <div class="step-content">
+                        <h4>Alejandra Recopila y Produce (Día 25 - Día 5 del mes siguiente)</h4>
+                        <p>Alejandra consolida toda la información y produce:</p>
+                        <ul>
+                            <li>Comunicado escrito por correo electrónico</li>
+                            <li>Video resumen (NewsNow Video)</li>
+                        </ul>
+                        <p><strong>Deadline de envío final:</strong> Día 5 de cada mes (máximo)</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">📤</div>
+                    <div class="step-content">
+                        <h4>Distribución</h4>
+                        <p><strong>Email:</strong> Todos los hoteleros + equipo corporativo (usar BCC)</p>
+                        <p><strong>WhatsApp:</strong> Link al video en grupos relevantes</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3>📋 Contenido Típico de NewsNow</h3>
+            <div class="checklist">
+                <li>Logros del mes (KPIs, awards, menciones)</li>
+                <li>Nuevos hoteles en la cadena</li>
+                <li>Updates de ventas</li>
+                <li>Campañas de marketing destacadas</li>
+                <li>Eventos próximos</li>
+                <li>Cumpleaños y celebraciones del equipo</li>
+                <li>Tips operativos</li>
+                <li>Mensaje motivacional de cierre</li>
+            </div>
+
+            <h3>🎥 Video NewsNow</h3>
+            <p><strong>Formato:</strong> 90 segundos máximo</p>
+            <p><strong>Presentadora:</strong> Alejandra (sale a cámara)</p>
+            <p><strong>Estructura:</strong></p>
+            <ol>
+                <li>Intro energética (5-10 seg)</li>
+                <li>Highlights del mes (60-90 seg)</li>
+                <li>Próximos eventos/deadlines (20-30 seg)</li>
+                <li>Cierre motivacional (10-15 seg)</li>
+            </ol>
+
+            <h3>❓ FAQ: NewsNow</h3>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">¿Qué pasa si alguien no responde al formulario a tiempo?</div>
+                    <div class="faq-answer">
+                        <p><strong>Proceso:</strong></p>
+                        <ol>
+                            <li>Power Automate manda recordatorio automático día 22 y día 24</li>
+                            <li>Si aún así no responden, Alejandra incluye en el NewsNow: "[Área X] sin información este mes"</li>
+                            <li>Alejandra notifica a Héctor sobre el área que no respondió</li>
+                            <li>Héctor da seguimiento directo con el responsable</li>
+                        </ol>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">¿Es obligatorio salir en el video NewsNow?</div>
+                    <div class="faq-answer">
+                        <p><strong>Solo para Alejandra.</strong> Es parte de su rol como Communication Specialist aparecer en cámara para estos comunicados.</p>
+                        <p>Otros miembros del equipo pueden aparecer ocasionalmente si:</p>
+                        <ul>
+                            <li>Tienen un logro específico que celebrar</li>
+                            <li>Quieren dar un tip o tutorial breve</li>
+                            <li>Se sienten cómodos frente a cámara</li>
+                        </ul>
+                        <p>Pero no es obligatorio para nadie más.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: SALES RECAP -->
+        <section id="salesrecap" class="section">
+            <h2><span class="emoji">📊</span> Sales Recap</h2>
+            
+            <div class="callout callout-calendar">
+                <h4>📅 Video Mensual del Equipo de Ventas</h4>
+                <p>Resumen de resultados de ventas y logros comerciales del mes.</p>
+                <p><strong>Responsables:</strong> Equipo de Marketing (producción) + Equipo de Ventas (contenido y presentación)</p>
+            </div>
+
+            <h3>🔄 Proceso COMPLETO Sales Recap</h3>
+            <div class="process-flow">
+                <div class="process-step">
+                    <div class="step-number">📅</div>
+                    <div class="step-content">
+                        <h4>Día 1 de cada mes: Solicitud de Información</h4>
+                        <p><strong>Power Automate:</strong> Comienza flujo de recordatorios al equipo de VENTAS</p>
+                        <p><strong>Frecuencia de recordatorios:</strong> Cada 3 días hasta que respondan</p>
+                        <p><strong>Deadline info:</strong> 10 días antes del envío final (día 5)</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">📊</div>
+                    <div class="step-content">
+                        <h4>Ventas: Recopilan Datos</h4>
+                        <p>El equipo de ventas completa formulario con:</p>
+                        <ul>
+                            <li>KPIs del mes (room nights, revenue, conversión)</li>
+                            <li>Logros destacados</li>
+                            <li>Nuevas cuentas cerradas</li>
+                            <li>Forecast del próximo mes</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">📞</div>
+                    <div class="step-content">
+                        <h4>Coordinación de Grabación</h4>
+                        <p><strong>Paulina coordina</strong> con equipo de ventas:</p>
+                        <ul>
+                            <li>Quién presentará frente a cámara (rota cada mes)</li>
+                            <li>Fecha y hora de grabación</li>
+                            <li>Script o talking points</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">🎬</div>
+                    <div class="step-content">
+                        <h4>Producción del Video</h4>
+                        <p><strong>Paulina:</strong> Graba, edita y produce el video</p>
+                        <p><strong>Duración:</strong> 2-4 minutos</p>
+                        <p><strong>Colaboración:</strong> Miembro de ventas presenta + Paulina maneja producción</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">✅</div>
+                    <div class="step-content">
+                        <h4>Aprobación de JG</h4>
+                        <p>El video DEBE ser aprobado por JG (José González - líder de ventas) antes de envío</p>
+                        <p><strong>Tiempo de aprobación:</strong> 24-48h</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">📤</div>
+                    <div class="step-content">
+                        <h4>Distribución - Día 15 de cada mes</h4>
+                        <p><strong>Deadline final:</strong> Día 15 de cada mes (sin excepción)</p>
+                        <p><strong>Canales:</strong> Email a hoteleros + grupos de WhatsApp</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3>🎬 Estructura del Video Sales Recap</h3>
+            <ol>
+                <li><strong>Intro (10-15 seg):</strong> "Hola equipo, soy [Nombre] del equipo de ventas..."</li>
+                <li><strong>Highlights del mes (90-120 seg):</strong> KPIs principales, logros, nuevas cuentas</li>
+                <li><strong>Spotlight (30-45 seg):</strong> Reconocimiento a hotel/persona destacada del mes</li>
+                <li><strong>Outlook (30 seg):</strong> Qué esperamos del próximo mes</li>
+                <li><strong>Cierre (10-15 seg):</strong> CTA o mensaje motivacional</li>
+            </ol>
+
+            <h3>👥 Rotación de Presentadores</h3>
+            <p>Para darle variedad y visibilidad a todo el equipo de ventas, rota quién presenta cada mes:</p>
+            <ul>
+                <li><strong>Mes 1:</strong> José González</li>
+                <li><strong>Mes 2:</strong> Account Manager 1</li>
+                <li><strong>Mes 3:</strong> Account Manager 2</li>
+                <li><strong>Mes 4:</strong> Ejecutivo de cuenta 1</li>
+                <li>Y así sucesivamente...</li>
+            </ul>
+
+            <h3>❓ FAQ: Sales Recap</h3>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">¿Por qué Sales Recap tiene su propio proceso separado de NewsNow?</div>
+                    <div class="faq-answer">
+                        <p>Porque tienen audiencias y objetivos diferentes:</p>
+                        <ul>
+                            <li><strong>NewsNow:</strong> Update general corporativo para TODO el equipo (ops, marketing, desarrollo, RH, etc.)</li>
+                            <li><strong>Sales Recap:</strong> Enfocado 100% en resultados comerciales y dirigido principalmente a hoteleros</li>
+                        </ul>
+                        <p>Al separarlos, cada uno puede tener el tono, contenido y profundidad apropiados.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">¿Qué pasa si ventas no entrega información a tiempo?</div>
+                    <div class="faq-answer">
+                        <p><strong>Proceso de escalamiento:</strong></p>
+                        <ol>
+                            <li>Recordatorios automáticos (día 3, 6, 9)</li>
+                            <li>Si no hay respuesta día 10, Paulina escala a JG directamente</li>
+                            <li>JG tiene 24h para dar información o justificar por qué no hay Sales Recap ese mes</li>
+                            <li>Si se salta el Sales Recap un mes, Héctor y Richard deben estar notificados del por qué</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: PR Y PRENSA -->
+        <section id="pr" class="section">
+            <h2><span class="emoji">📣</span> PR y Prensa</h2>
+            
+            <div class="callout callout-info">
+                <h4>📰 Dos Vertientes de PR</h4>
+                <p><strong>PR Estratégica:</strong> Larissa (periodista, escribeestrategia de contenido y artículos)</p>
+                <p><strong>PR Operativa:</strong> Alejandra (ejecuta comunicados, maneja relaciones, coordina eventos)</p>
+            </div>
+
+            <h3>📝 PR Estratégica (Larissa)</h3>
+            <h4>Responsabilidades:</h4>
+            <ul>
+                <li>Escribir <strong>artículos y press releases</strong> de calidad periodística</li>
+                <li>Desarrollar <strong>estrategia de PR</strong> a nivel LATAM</li>
+                <li>Identificar oportunidades de <strong>cobertura mediática</strong></li>
+                <li>Construir <strong>relaciones con medios</strong> clave</li>
+                <li>Monitorear <strong>menciones y coverage</strong></li>
+                <li>Crear <strong>media kits</strong> y <strong>fact sheets</strong></li>
+            </ul>
+
+            <h4>Proceso de Creación de Press Release:</h4>
+            <div class="process-flow">
+                <div class="process-step">
+                    <div class="step-number">🔍</div>
+                    <div class="step-content">
+                        <h4>Identificación de Noticia</h4>
+                        <p>Nueva apertura, award, partnership, campaña relevante, milestone</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">📊</div>
+                    <div class="step-content">
+                        <h4>Research y Ángulo</h4>
+                        <p>Larissa investiga contexto, datos, encuentra el ángulo periodístico más fuerte</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">✍️</div>
+                    <div class="step-content">
+                        <h4>Redacción</h4>
+                        <p>Escribe press release siguiendo estructura periodística estándar</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">✅</div>
+                    <div class="step-content">
+                        <h4>Aprobaciones</h4>
+                        <p>Héctor revisa → RR/Ron Pohl aprueba (si es de alto impacto)</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">📤</div>
+                    <div class="step-content">
+                        <h4>Distribución</h4>
+                        <p>Larissa + Alejandra coordinan envío a medios, newswires, contactos</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3>📞 PR Operativa (Alejandra)</h3>
+            <h4>Responsabilidades:</h4>
+            <ul>
+                <li>Redactar <strong>comunicados internos y externos</strong></li>
+                <li>Coordinar <strong>participación en eventos</strong> (apoyo a Héctor)</li>
+                <li>Gestionar <strong>relaciones con stakeholders</strong></li>
+                <li>Optimizar <strong>comunicaciones</strong> (Emisor, Receptor, Canal, Mensaje)</li>
+                <li>Crear <strong>newsletters promocionales</strong> para miembros BWR</li>
+                <li><strong>Crisis communication</strong> (bajo dirección de Héctor)</li>
+                <li><strong>Gestión de relación y necesidades de agencia de PR</strong> "contacto en medios"</li>
+            </ul>
+
+                        <h4>Tipos de Comunicados:</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tipo</th>
+                        <th>Audiencia</th>
+                        <th>Tono</th>
+                        <th>Aprobación</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Interno/corporativo</strong></td>
+                        <td>Equipo corporativo</td>
+                        <td>Formal y profesional</td>
+                        <td>El solicitante o Héctor</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Interno/hoteleros</strong></td>
+                        <td>Hoteleros</td>
+                        <td>Profesional y cercano</td>
+                        <td>Héctor o Alejandro Ortiz</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Externo/Press</strong></td>
+                        <td>Medios de Comunicación</td>
+                        <td>Depende del comunicado</td>
+                        <td>Si es de "Desarrollo" aprueba Luis Tito, sino aprueba Héctor</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Newsletter BWR®</strong></td>
+                        <td>Miembros de BWR®</td>
+                        <td>Amigable - Aspiracional</td>
+                        <td>Héctor y Paola Trejo cuando se trate de una promoción de temporada de BWR®</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>📊 Métricas de PR</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Métrica</th>
+                        <th>Objetivo Trimestral</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Menciones en medios</td>
+                        <td>&gt;15 menciones</td>
+                    </tr>
+                    <tr>
+                        <td>Reach total</td>
+                        <td>&gt;500K impresiones</td>
+                    </tr>
+                    <tr>
+                        <td>Sentiment positivo</td>
+                        <td>&gt;85%</td>
+                    </tr>
+                    <tr>
+                        <td>Pickups de press releases</td>
+                        <td>&gt;10 por release</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>❓ FAQ: PR</h3>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">¿Cuál es la diferencia entre un press release y un artículo?</div>
+                    <div class="faq-answer">
+                        <p><strong>Press Release:</strong></p>
+                        <ul>
+                            <li>Formato estandarizado (quien, qué, cuándo, dónde, por qué)</li>
+                            <li>Tono objetivo, tercera persona</li>
+                            <li>Para anunciar noticias específicas</li>
+                            <li>Se distribuye a medios para que ellos publiquen</li>
+                            <li>Incluye quotes de ejecutivos</li>
+                        </ul>
+                        <p><strong>Artículo:</strong></p>
+                        <ul>
+                            <li>Formato flexible</li>
+                            <li>Tono puede ser más narrativo/creativo</li>
+                            <li>Para educar, entretener o profundizar en un tema</li>
+                            <li>Nosotros lo publicamos (blog, LinkedIn, etc.)</li>
+                            <li>Puede tener opiniones o perspectivas</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">¿Qué hago si un periodista me contacta directamente?</div>
+                    <div class="faq-answer">
+                        <p><strong>Proceso:</strong></p>
+                        <ol>
+                            <li>Sé amable pero NO des declaraciones inmediatas</li>
+                            <li>Di: "Gracias por contactarnos. Déjame coordinarte con nuestra persona de comunicación"</li>
+                            <li>Toma los datos del periodista (nombre, medio, deadline, tema)</li>
+                            <li>Escala inmediatamente a Alejandra y Larissa</li>
+                            <li>Ellas coordinan con Héctor quién responderá</li>
+                            <li>NUNCA ignores a un periodista (aunque sea para decir "no comment")</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+<!-- INFLUENCERS -->
+        <section id="influencers" class="section">
+            <h2>🌟 Programa de Influencers</h2>
+            <p><strong>Owner:</strong> Larissa Días<br>
+            <strong>Objetivo:</strong> Generar awareness y contenido auténtico a través de colaboraciones con creadores</p>
+
+            <h3>Tipos de Colaboraciones</h3>
+            <div class="card-grid">
+                <div class="card">
+                    <h4>🎁 Barter</h4>
+                    <p>Intercambio de estadía por contenido (sin pago)</p>
+                </div>
+                <div class="card">
+                    <h4>💰 Paid Partnership</h4>
+                    <p>Pago + estadía por contenido específico</p>
+                </div>
+                <div class="card">
+                    <h4>🤝 Brand Ambassador</h4>
+                    <p>Relación a largo plazo con influencer recurrente</p>
+                </div>
+                <div class="card">
+                    <h4>🎪 Event Coverage</h4>
+                    <p>Invitar a influencers a eventos BWH</p>
+                </div>
+            </div>
+
+            <h3>Formatos de colaboración</h3>
+            <div class="priority-grid">
+                <div class="priority-card p3">
+                    <h4>1. On-the-Go (Intercambio)</h4>
+                    <ul>
+                        <li><strong>Hotel cubre:</strong> Hospedaje + experiencias</li>
+                        <li><strong>Influencer cubre:</strong> Transportación</li>
+                        <li><strong>Ideal para:</strong> Influencers locales/regionales</li>
+                    </ul>
+                </div>
+                <div class="priority-card p2">
+                    <h4>2. Mixed (Híbrido)</h4>
+                    <ul>
+                        <li><strong>BWH cubre:</strong> Vuelos</li>
+                        <li><strong>Hotel cubre:</strong> Hospedaje</li>
+                        <li><strong>Activar:</strong> Baja ocupación, apertura, reposicionamiento</li>
+                    </ul>
+                </div>
+                <div class="priority-card p1">
+                    <h4>3. Full Coverage (Phoenix)</h4>
+                    <ul>
+                        <li><strong>Gestionado por:</strong> Bryan/Emily (Phoenix)</li>
+                        <li><strong>BWH cubre todo</strong></li>
+                        <li><strong>Nosotros:</strong> Compartir insumos y registrar</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Proceso de Colaboración</h3>
+            <div class="process-flow">
+                <div class="process-step">
+                    <div class="step-number">🔍</div>
+                    <div class="step-content">
+                        <h4>Identificación</h4>
+                        <p>Larissa Días identifica influencers relevantes (nicho travel/lifestyle, audiencia LATAM, engagement rate &gt;3%)</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">📧</div>
+                    <div class="step-content">
+                        <h4>Outreach</h4>
+                        <p>Contacto inicial con propuesta de valor</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">🤝</div>
+                    <div class="step-content">
+                        <h4>Negociación</h4>
+                        <p>Definir tipo de colaboración, entregables, timeline</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">📋</div>
+                    <div class="step-content">
+                        <h4>Contrato</h4>
+                        <p>Héctor aprueba términos, Larissa revisa el acuerdo firmado</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">🗓️</div>
+                    <div class="step-content">
+                        <h4>Coordinación</h4>
+                        <p>Larissa Días coordina con hotel la estadía del influencer</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">✈️</div>
+                    <div class="step-content">
+                        <h4>Ejecución</h4>
+                        <p>Influencer visita propiedad y crea contenido</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">📸</div>
+                    <div class="step-content">
+                        <h4>Entregables</h4>
+                        <p>Revisar contenido antes de publicación (si aplica aprobación)</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">📊</div>
+                    <div class="step-content">
+                        <h4>Medición</h4>
+                        <p>Larissa Días trackea métricas y reporta ROI</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3>KPIs para Influencers</h3>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Métrica</th>
+                            <th>Qué mide</th>
+                            <th>Benchmark</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Reach</strong></td>
+                            <td>Impresiones totales</td>
+                            <td>&gt;100K por campaña</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Engagement Rate</strong></td>
+                            <td>(Likes+Comments+Shares)/Followers</td>
+                            <td>&gt;3%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Clicks a sitio web</strong></td>
+                            <td>CTR de links en bio o stories</td>
+                            <td>&gt;1%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Brand Mentions</strong></td>
+                            <td>Veces que se menciona @bwhlatam</td>
+                            <td>Mín 3 por campaña</td>
+                        </tr>
+                        <tr>
+                            <td><strong>UGC generado</strong></td>
+                            <td>Contenido reutilizable por BWH</td>
+                            <td>Mín 5 piezas</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="callout callout-protip">
+                <h4>📌 ProTips para Influencers</h4>
+                <ul>
+                    <li><strong>Micro > Macro:</strong> Influencers de 10-50K tienen mejor engagement que los de 500K+</li>
+                    <li><strong>Autenticidad:</strong> No sobre-dirigir. El mejor contenido es orgánico</li>
+                    <li><strong>Long-term:</strong> 1 influencer recurrente &gt; 10 colaboraciones one-off</li>
+                    <li><strong>Trackea todo:</strong> Usa UTM codes y píxeles de tracking</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- SEO -->
+        <section id="seo" class="section">
+            <h2>🔍 SEO y Gestión de Listings</h2>
+            <p><strong>Owner:</strong> Larissa<br>
+            <strong>Herramientas:</strong> Yext, Google Business Profile, ICE Portal</p>
+
+            <h3>🗺️ Yext - Central Listings Management</h3>
+            <p>Yext es nuestro sistema centralizado para gestionar la información de todos los hoteles en múltiples plataformas (Google, Bing, Apple Maps, Facebook, etc.)</p>
+
+            <h4>Proceso de Update en Yext:</h4>
+            <div class="process-flow">
+                <div class="process-step">
+                    <div class="step-number">✍️</div>
+                    <div class="step-content">
+                        <h4>Solicitud</h4>
+                        <p>Hotel solicita cambio (dirección, teléfono, horarios, etc.)</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">🔍</div>
+                    <div class="step-content">
+                        <h4>Validación</h4>
+                        <p>Larissa verifica que la info sea correcta y consistente</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">🔄</div>
+                    <div class="step-content">
+                        <h4>Update en Yext</h4>
+                        <p>Cambio se hace en el panel de Yext</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">⚡</div>
+                    <div class="step-content">
+                        <h4>Sincronización</h4>
+                        <p>Yext propaga cambios a todas las plataformas (24-48 hrs)</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">✅</div>
+                    <div class="step-content">
+                        <h4>Confirmación</h4>
+                        <p>Larissa confirma que cambios se reflejaron correctamente</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3>🏢 Google Business Profile (GBP)</h3>
+            <p>El perfil de Google es CRÍTICO para SEO local y visibilidad en búsquedas.</p>
+
+            <h4>Elementos clave de un GBP optimizado:</h4>
+            <ul>
+                <li><strong>NAP consistente:</strong> Name, Address, Phone igual en todas partes</li>
+                <li><strong>Categoría correcta:</strong> Hotel (no genérico "Alojamiento")</li>
+                <li><strong>Horarios actualizados:</strong> Incluyendo días festivos</li>
+                <li><strong>Fotos de calidad:</strong> Mín 10 fotos profesionales</li>
+                <li><strong>Descripción completa:</strong> Usar keywords naturales (ubicación + tipo de hotel)</li>
+                <li><strong>Responder reviews:</strong> Todas, especialmente las negativas</li>
+                <li><strong>Posts semanales:</strong> Ofertas, eventos, novedades</li>
+            </ul>
+
+            <div class="callout callout-warning">
+                <h4>⚠️ Errores comunes en GBP</h4>
+                <ul>
+                    <li>Dirección incorrecta o inconsistente</li>
+                    <li>Teléfono que no contestan</li>
+                    <li>Horarios desactualizados</li>
+                    <li>No responder reviews negativas</li>
+                    <li>Fotos de baja calidad o desactualizadas</li>
+                </ul>
+            </div>
+
+            <h3>🏨 ICE Portal - BWH Content Management</h3>
+            <p><strong>ICE Portal</strong> es exclusivamente para gestionar las fotografías que se cargan en bestwestern.com y worldhotels.com, y que se distribuyen a los distintos canales de venta digital, incluyendo OTAs. En <strong>H.O.M.E.</strong> se gestionan descripciones de hoteles, amenities y servicios (esto lo actualiza el hotel directamente). Larissa solo carga contenido en el proceso de onboarding inicial.</p>
+
+            <h4>Qué se gestiona en ICE Portal:</h4>
+            <ul>
+                <li>Fotos de propiedades</li>
+            </ul>
+
+            <div class="callout callout-protip">
+                <h4>📌 ProTips SEO</h4>
+                <ul>
+                    <li><strong>Consistencia > Todo:</strong> La misma info en todos lados (Yext, GBP, ICE, sitio web)</li>
+                    <li><strong>Keywords locales:</strong> Incluye ciudad, barrio, landmarks cercanos</li>
+                    <li><strong>Reviews importan:</strong> Incentiva reviews positivas, responde TODAS</li>
+                    <li><strong>Fotos actualizadas:</strong> Sube fotos nuevas cada trimestre</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- SEM -->
+        <section id="sem" class="section">
+            <h2>💰 SEM y Paid Media</h2>
+            <p><strong>Owner:</strong> Larissa<br>
+            <strong>Presupuesto:</strong> Variable por hotel/campaña<br>
+            <strong>Plataformas:</strong> Google Ads, Meta Ads, Expedia Media Solutions</p>
+
+            <h3>Google Ads</h3>
+            <h4>Tipos de Campañas:</h4>
+            <div class="card-grid">
+                <div class="card">
+                    <h4>🔍 Search Ads</h4>
+                    <p>Anuncios en resultados de búsqueda<br><strong>Uso:</strong> Capturar demanda existente</p>
+                </div>
+                <div class="card">
+                    <h4>🖼️ Display Ads</h4>
+                    <p>Banners en sitios web<br><strong>Uso:</strong> Awareness y retargeting</p>
+                </div>
+                <div class="card">
+                    <h4>🏨 Hotel Ads</h4>
+                    <p>Aparecer en búsquedas de hoteles<br><strong>Uso:</strong> Competir con OTAs</p>
+                </div>
+                <div class="card">
+                    <h4>📺 YouTube Ads</h4>
+                    <p>Video pre-roll<br><strong>Uso:</strong> Storytelling visual</p>
+                </div>
+            </div>
+
+            <h4>Estructura de Cuenta Recomendada:</h4>
+            <ul>
+                <li><strong>Account:</strong> BWH Hotels LATAM</li>
+                <li><strong>Campañas:</strong> Por marca (BW, BW Plus, BW Premier, SureStay)</li>
+                <li><strong>Ad Groups:</strong> Por ubicación o tipo de viajero</li>
+                <li><strong>Keywords:</strong> Match types: Exact &gt; Phrase &gt; Broad</li>
+            </ul>
+
+            <h3>Meta Ads (Facebook e Instagram)</h3>
+            <h4>Objetivos comunes:</h4>
+            <ul>
+                <li><strong>Awareness:</strong> Alcance y frecuencia</li>
+                <li><strong>Consideration:</strong> Tráfico al sitio</li>
+                <li><strong>Conversion:</strong> Reservas directas</li>
+            </ul>
+
+            <h4>Targeting Strategy:</h4>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Audiencia</th>
+                            <th>Características</th>
+                            <th>Objetivo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Cold Audience</strong></td>
+                            <td>Intereses: travel, business travel, ubicación</td>
+                            <td>Awareness</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Warm Audience</strong></td>
+                            <td>Visitantes del sitio web (últimos 30 días)</td>
+                            <td>Consideration</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Hot Audience</strong></td>
+                            <td>Carritos abandonados, buscaron reservas</td>
+                            <td>Conversion</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Lookalike</strong></td>
+                            <td>Similar a clientes existentes</td>
+                            <td>Prospección</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Expedia Media Solutions</h3>
+            <p>Plataforma de ads dentro de Expedia.com para impulsar visibilidad de hoteles BWH.</p>
+
+            <h4>Productos disponibles:</h4>
+            <ul>
+                <li><strong>Sponsored Listings:</strong> Aparecer más arriba en resultados</li>
+                <li><strong>Display Ads:</strong> Banners en Expedia</li>
+                <li><strong>Traveler Ads:</strong> Remarketing a viajeros en Expedia</li>
+            </ul>
+
+            <h3>📱 Tipos de Campañas</h3>
+            <div class="priority-grid">
+                <div class="priority-card p2">
+                    <h4>Google Ads</h4>
+                    <p><strong>Gestión:</strong> Nodo 5 (Agencia externa) | Contacto: Oscar</p>
+                </div>
+                <div class="priority-card p2">
+                    <h4>Expedia Travel Ads</h4>
+                    <p><strong>Presupuesto:</strong> 500 USD al año por hotel</p>
+                    <p>Campañas pagadas en Expedia para doble exposición (anuncio orgánico + pagado)</p>
+                </div>
+            </div>
+
+            <h3>Proceso de Campaña SEM</h3>
+            
+            <h4>📊 Google Ads</h4>
+            <ul>
+                <li><strong>Gestión:</strong> Nodo 5 (Agencia externa) | Contacto: Oscar</li>
+            </ul>
+
+            <h4>Motivos de Activación</h4>
+            <div class="callout callout-success">
+                <p><strong>✅ Casos válidos para solicitar campaña:</strong></p>
+                <ul>
+                    <li>Nuevo hotel con fecha de apertura definida</li>
+                    <li>Emergencia real de ocupación (validada)</li>
+                </ul>
+            </div>
+
+            <div class="callout callout-danger">
+                <p><strong>❌ NO activar por:</strong></p>
+                <ul>
+                    <li>Solicitud casual del hotel</li>
+                    <li>"Queremos probar"</li>
+                    <li>Sin estrategia clara</li>
+                </ul>
+            </div>
+
+            <h4>📋 Documentos Requeridos para Solicitud</h4>
+            <ul>
+                <li>Brief completo del hotel</li>
+                <li>Buyer persona actualizado</li>
+                <li>Formato PDF oficial de solicitud</li>
+                <li>URL del sitio con SSOB y pseudo IATA configurado</li>
+                <li>Fecha objetivo de inicio</li>
+            </ul>
+
+            <h4>✈️ Expedia Travel Ads</h4>
+            
+            <h4>Para Nuevo Hotel:</h4>
+            <div class="process-flow">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>Verificar perfil activo</h4>
+                        <p>Confirmar que el hotel tiene perfil activo en Expedia</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>Solicitar creación de perfil</h4>
+                        <p>Solicitar creación de perfil de Travel Ads (vía support)</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>Configurar campaña</h4>
+                        <p>Una vez creado: Asignar presupuesto desde cuenta maestra, crear anuncio: título, descripción, fechas, puja, budget</p>
+                    </div>
+                </div>
+            </div>
+
+            <h4>Para Baja Ocupación:</h4>
+            <div class="callout callout-warning">
+                <p><strong>⚠️ ANTES de aumentar presupuesto</strong></p>
+                <ul>
+                    <li>Revisar ROAS histórico del hotel</li>
+                    <li><strong>Si ROAS es ineficiente → NO aumentar.</strong> Proponer alternativas del Protocolo de Emergencia</li>
+                </ul>
+            </div>
+
+            <h3>KPIs de SEM</h3>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Métrica</th>
+                            <th>Qué mide</th>
+                            <th>Benchmark</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>CTR</strong></td>
+                            <td>Click-Through Rate</td>
+                            <td>&gt;2% (Search), &gt;0.5% (Display)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>CPC</strong></td>
+                            <td>Cost Per Click</td>
+                            <td>Varía por mercado</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Conversion Rate</strong></td>
+                            <td>% de clicks que reservan</td>
+                            <td>&gt;3%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>ROAS</strong></td>
+                            <td>Return on Ad Spend</td>
+                            <td>&gt;4:1 (ideal &gt;6:1)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Quality Score</strong></td>
+                            <td>Calidad de ads en Google</td>
+                            <td>&gt;7/10</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="callout callout-protip">
+                <h4>📌 ProTips SEM</h4>
+                <ul>
+                    <li><strong>Test everything:</strong> A/B test de headlines, descripciones, CTAs</li>
+                    <li><strong>Negative keywords:</strong> Tan importante como las keywords positivas</li>
+                    <li><strong>Landing pages:</strong> Ad → Landing específica (no homepage genérica)</li>
+                    <li><strong>Remarketing:</strong> 70% del presupuesto en audiencias cálidas</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ONBOARDING -->
+                <section id="onboarding" class="section">
+            <h2><span class="emoji">🏨</span> Onboarding de Hoteles Nuevos</h2>
+            
+            <div class="callout callout-success">
+                <h4>🎯 Objetivo</h4>
+                <p>Proceso integral para lanzar hoteles nuevos de forma exitosa en todos los canales de marketing de BWH.</p>
+            </div>
+
+            <h3>🔄 Proceso Completo de Onboarding</h3>
+            <div class="process-flow">
+                <div class="process-step">
+                    <div class="step-number">📢</div>
+                    <div class="step-content">
+                        <h4>Inicio: Notificación / Registro</h4>
+                        <p>Notificación oficial del nuevo hotel</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">📋</div>
+                    <div class="step-content">
+                        <h4>Briefing y Recolección de Información</h4>
+                        <p>Reuniones iniciales, solicitud de contenido, persona y market insights</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">🏨</div>
+                    <div class="step-content">
+                        <h4>Visita y Evaluación</h4>
+                        <p>Posible visita en la propiedad, generación de contenido, evaluación de MKT</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">✍️</div>
+                    <div class="step-content">
+                        <h4>Desarrollo de Mensaje y Contenidos</h4>
+                        <p>Definir la historia y valor agregado, creación de contenido, guiones y copies</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">📅</div>
+                    <div class="step-content">
+                        <h4>Planificación del Cronograma y Canales</h4>
+                        <p>Campañas SEM, RRSS e influencers, email marketing</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">🎬</div>
+                    <div class="step-content">
+                        <h4>Pre-Lanzamiento</h4>
+                        <p>Campañas de intriga, teasers, newsletters</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">🚀</div>
+                    <div class="step-content">
+                        <h4>Lanzamiento oficial</h4>
+                        <p>Activar campañas, newsletter de nuevo hotel, anuncios oficiales</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">📊</div>
+                    <div class="step-content">
+                        <h4>Post-Lanzamiento – Seguimiento</h4>
+                        <p>Monitorear KPI's, reunión de seguimiento, ajustes de estrategia</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">🔍</div>
+                    <div class="step-content">
+                        <h4>Evaluación y Optimización</h4>
+                        <p>Recopilación de datos, análisis, plan de estrategias futuras</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">✅</div>
+                    <div class="step-content">
+                        <h4>Cierre y Reporte</h4>
+                        <p>Informe final, reunión de cierre, archivar materiales y datos</p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- EMERGENCIA -->
+                        <section id="emergencia" class="section">
+            <h2><span class="emoji">🚨</span> Protocolo de Emergencia</h2>
+            
+            <div class="callout callout-danger">
+                <h4>⚠️ Para casos de baja ocupación crítica o situaciones urgentes de hoteles</h4>
+            </div>
+
+            <h3>1️⃣ Activación del Protocolo</h3>
+            <p><strong>Trigger:</strong> Hotel reporta ocupación crítica (&lt; 30%) o emergencia de mercado</p>
+            <p><strong>Flujo:</strong> Revenue Manager o Gerente General del hotel → Desarrollo o Ventas → Marketing</p>
+
+            <h3>2️⃣ Diagnóstico Causa Raíz (48 horas)</h3>
+            <p><strong>Reunión Virtual Urgente</strong> – Analizar las 4 causas potenciales:</p>
+            
+            <div class="priority-grid">
+                <div class="priority-card p3">
+                    <h4>A. Problema de Visibilidad</h4>
+                    <div class="checklist">
+                        <li>¿GBP actualizado?</li>
+                        <li>¿Listings en Yext correctos?</li>
+                        <li>¿Aparece en búsquedas clave?</li>
+                        <li>¿Fotos en ICE Portal actualizadas?</li>
+                    </div>
+                </div>
+                <div class="priority-card p2">
+                    <h4>B. Problema de Reputación</h4>
+                    <div class="checklist">
+                        <li>¿Reseñas recientes negativas?</li>
+                        <li>¿Rating bajó?</li>
+                        <li>¿Menciones negativas en redes?</li>
+                        <li>¿Incidente específico?</li>
+                    </div>
+                </div>
+                <div class="priority-card p2">
+                    <h4>C. Demanda Externa</h4>
+                    <div class="checklist">
+                        <li>¿Evento grande cancelado?</li>
+                        <li>¿Competencia nueva cercana?</li>
+                        <li>¿Temporada baja profunda?</li>
+                        <li>¿Crisis local (seguridad, clima)?</li>
+                    </div>
+                </div>
+                <div class="priority-card p3">
+                    <h4>D. Promoción/Pricing</h4>
+                    <div class="checklist">
+                        <li>¿Tarifas competitivas?</li>
+                        <li>¿OTAs con visibilidad?</li>
+                        <li>¿Falta de promoción activa?</li>
+                        <li>¿No hay ofertas atractivas?</li>
+                    </div>
+                </div>
+            </div>
+
+            <h3>3️⃣ Reuniones Clave (24 horas)</h3>
+            <div class="process-flow">
+                <div class="process-step">
+                    <div class="step-number">📞</div>
+                    <div class="step-content">
+                        <h4>Call 1: Marketing + Revenue Manager</h4>
+                        <p>Revisar pricing y disponibilidad del hotel</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">📞</div>
+                    <div class="step-content">
+                        <h4>Call 2: Marketing + Ventas</h4>
+                        <p>¿Hay leads que se puedan cerrar rápido? ¿Grupos potenciales?</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">📞</div>
+                    <div class="step-content">
+                        <h4>Call 3: Equipo Marketing Interno</h4>
+                        <p>Plan de acción, asignar responsables</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3>4️⃣ Quick Wins (72 horas)</h3>
+            <h4>Acciones Inmediatas:</h4>
+            <div class="checklist">
+                <li><strong>Google Ads:</strong> Solicitud urgente a Nodo 5, activación en &lt; 48h</li>
+                <li><strong>Landing Page/Oferta:</strong> Crear landing page simple con oferta flash</li>
+                <li><strong>Email Blast:</strong> Segmento de audiencia, oferta irresistible con urgencia, envío inmediato</li>
+                <li><strong>PR/Comunicado:</strong> Press release si hay razón válida, contacto directo con medios locales</li>
+                <li><strong>Influencer On-the-Go:</strong> Identificar 3-5 influencers locales disponibles inmediatamente</li>
+                <li><strong>Actualizar TODO:</strong> GBP, ICE Portal, Yext, OTAs</li>
+            </div>
+
+            <h3>5️⃣ Monitoreo Diario (7 días)</h3>
+            <h4>Dashboard de Crisis:</h4>
+            <ul>
+                <li>Reservas diarias (tracking)</li>
+                <li>Performance de Google Ads</li>
+                <li>Engagement en redes</li>
+                <li>CTR de emails</li>
+                <li>Menciones en medios</li>
+            </ul>
+            <p><strong>Call Diario (15 min):</strong> Status update, ajustes necesarios, próximos pasos</p>
+
+            <h3>6️⃣ Reporte y Ajustes (Día 7)</h3>
+            <h4>Reporte de Cierre:</h4>
+            <ul>
+                <li>Qué se hizo</li>
+                <li>Qué funcionó / qué no</li>
+                <li>Métricas de impacto (reservas generadas, ocupación)</li>
+                <li>Costo total de la emergencia</li>
+                <li>ROI estimado</li>
+            </ul>
+            
+            <h4>Decisión:</h4>
+            <div class="callout callout-info">
+                <ul>
+                    <li>¿Continuar acciones? (si están funcionando)</li>
+                    <li>¿Escalar a Protocolo de 30/60/90 días? (si es problema más profundo)</li>
+                    <li>¿Cerrar y volver a operación normal?</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- REGLAS CLAVE -->
+        <section id="reglas" class="section">
+            <h2>⚠️ Reglas Clave - NO OMITIR</h2>
+            <p>Estas son las reglas sagradas del equipo. Romperlas tiene consecuencias.</p>
+
+            <div class="callout callout-danger">
+                <h4>🚫 Regla #1: No publicar sin aprobación</h4>
+                <p>NUNCA publiques contenido externo (redes sociales, press release, email masivo) sin que Héctor lo haya aprobado. Esto incluye hasta un simple post en Instagram.</p>
+                <p><strong>Excepción:</strong> Contenido pre-aprobado en calendario mensual.</p>
+            </div>
+
+            <div class="callout callout-danger">
+                <h4>🚫 Regla #2: Respeta los SLAs</h4>
+                <p>Si no puedes cumplir un SLA, comunícalo con 24 horas de anticipación mínimo. Un SLA incumplido sin aviso daña la confianza del equipo.</p>
+            </div>
+
+            <div class="callout callout-danger">
+                <h4>🚫 Regla #3: Todo va en Planner</h4>
+                <p>Si no está en Planner, no existe. No uses listas personales, post-its o "lo recuerdo de memoria". Si alguien te pide algo por Slack/email, créalo en Planner inmediatamente.</p>
+            </div>
+
+            <div class="callout callout-danger">
+                <h4>🚫 Regla #4: No ignores escalamientos</h4>
+                <p>Si alguien te escala un tema, tienes 24 horas para responder. Ignorar escalamientos crea cuellos de botella y frustra al equipo.</p>
+            </div>
+
+            <div class="callout callout-danger">
+                <h4>🚫 Regla #5: Brand Guidelines son ley</h4>
+                <p>No improvises con logos, colores o tipografías. Todo debe seguir brand guidelines de BWH. Si tienes duda, pregunta a Valeria.</p>
+            </div>
+
+            <div class="callout callout-danger">
+                <h4>🚫 Regla #6: Backups siempre</h4>
+                <p>Todo archivo editable (PSD, AI, PPTX, etc.) debe guardarse en SharePoint. Si tu computadora se pierde, el trabajo no debe perderse.</p>
+            </div>
+
+            <div class="callout callout-danger">
+                <h4>🚫 Regla #7: Confidencialidad</h4>
+                <p>Información de hoteles (revenue, ocupación, estrategias) es confidencial. No la compartas fuera del equipo sin permiso explícito de Héctor.</p>
+            </div>
+
+            <h3>Consecuencias</h3>
+            <p>Romper estas reglas puede resultar en:</p>
+            <ul>
+                <li>Primera vez: Conversación 1-on-1 con Héctor</li>
+                <li>Segunda vez: Warning formal</li>
+                <li>Tercera vez: Escalamiento a RR</li>
+            </ul>
+        </section>
+
+        <!-- GLOSARIO -->
+        
+        <!-- SECCIÓN: ESPECIFICACIONES DE ENTREGA -->
+        <section id="especificaciones" class="section">
+            <h2><span class="emoji">📐</span> Especificaciones Técnicas</h2>
+            
+            <div class="callout callout-info">
+                <h4>🎯 Objetivo</h4>
+                <p>Formatos y especificaciones para entregas de contenido.</p>
+            </div>
+
+            <h3>📷 Especificaciones de Imagen</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Plataforma</th>
+                        <th>Formato</th>
+                        <th>Dimensiones</th>
+                        <th>Peso máx</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Instagram Feed</td>
+                        <td>JPG/PNG</td>
+                        <td>1080x1080 px</td>
+                        <td>30 MB</td>
+                    </tr>
+                    <tr>
+                        <td>Instagram Stories</td>
+                        <td>JPG/PNG</td>
+                        <td>1080x1920 px</td>
+                        <td>30 MB</td>
+                    </tr>
+                    <tr>
+                        <td>Facebook Post</td>
+                        <td>JPG/PNG</td>
+                        <td>1200x630 px</td>
+                        <td>8 MB</td>
+                    </tr>
+                    <tr>
+                        <td>LinkedIn Post</td>
+                        <td>JPG/PNG</td>
+                        <td>1200x627 px</td>
+                        <td>5 MB</td>
+                    </tr>
+                    <tr>
+                        <td>Email Header</td>
+                        <td>JPG</td>
+                        <td>600x200 px</td>
+                        <td>200 KB</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>🎥 Especificaciones de Video</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Plataforma</th>
+                        <th>Formato</th>
+                        <th>Resolución</th>
+                        <th>Duración</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Instagram Feed</td>
+                        <td>MP4</td>
+                        <td>1080x1080, 1080x1350</td>
+                        <td>3-60s</td>
+                    </tr>
+                    <tr>
+                        <td>Instagram Reels</td>
+                        <td>MP4</td>
+                        <td>1080x1920</td>
+                        <td>15-90s</td>
+                    </tr>
+                    <tr>
+                        <td>Facebook</td>
+                        <td>MP4</td>
+                        <td>1280x720 min</td>
+                        <td>1-240 min</td>
+                    </tr>
+                    <tr>
+                        <td>YouTube</td>
+                        <td>MP4</td>
+                        <td>1920x1080 (1080p)</td>
+                        <td>Ilimitado</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>📄 Especificaciones de Documentos</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tipo</th>
+                        <th>Formato Entrega</th>
+                        <th>Formato Editable</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Flyer</td>
+                        <td>PDF (alta resolución)</td>
+                        <td>AI, PSD</td>
+                    </tr>
+                    <tr>
+                        <td>Presentación</td>
+                        <td>PDF</td>
+                        <td>PPTX</td>
+                    </tr>
+                    <tr>
+                        <td>Brochure</td>
+                        <td>PDF (impresión)</td>
+                        <td>AI, INDD</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>🖨️ Impresos</h3>
+            <h4>Especificaciones</h4>
+            <div class="checklist">
+                <li><strong>Formato:</strong> PDF/X-1a</li>
+                <li><strong>Modo de Color:</strong> CMYK (NO RGB)</li>
+                <li><strong>Resolución:</strong> 300 dpi mínimo</li>
+                <li><strong>Sangrado:</strong> 3mm en todos los lados</li>
+                <li><strong>Márgenes:</strong> 5mm desde el corte</li>
+            </div>
+
+            <h4>Checklist Pre-Impresión</h4>
+            <div class="checklist">
+                <li>Convertir fuentes a curvas</li>
+                <li>Verificar CMYK 300dpi</li>
+                <li>Revisar sangrado y marcas</li>
+                <li>PDF/X-1a validado</li>
+                <li>Prueba de color impresa</li>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: ESCALAMIENTO ANTI-CUELLOS -->
+        <section id="escalamiento-anti" class="section">
+            <h2><span class="emoji">🔔</span> Escalamiento Anti-Cuellos de Botella</h2>
+            
+            <div class="callout callout-warning">
+                <h4>🎯 Objetivo</h4>
+                <p>Para mantener el flujo y evitar que las tareas se atasquen en aprobaciones.</p>
+            </div>
+
+            <h3>📋 Tipos de Aprobación</h3>
+            
+            <h4>⏱️ Aprobación Estándar (48 horas)</h4>
+            <ul>
+                <li><strong>Aplica para:</strong> RR, JG, Luis, QA</li>
+                <li>Materiales complejos</li>
+                <li>Collaterals nuevos</li>
+                <li>Cambios estratégicos</li>
+            </ul>
+            
+            <h4>⚡ Aprobación Rápida (24 horas)</h4>
+            <ul>
+                <li>Revisiones menores</li>
+                <li>Ajustes de texto</li>
+                <li>Correcciones simples</li>
+            </ul>
+
+            <h3>🔄 Protocolo de Escalamiento</h3>
+            <div class="process-flow">
+                <div class="process-step">
+                    <div class="step-number">📤</div>
+                    <div class="step-content">
+                        <h4>Solicitud de aprobación enviada</h4>
+                        <p>Incluye deadline y qué se aprueba</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">📧</div>
+                    <div class="step-content">
+                        <h4>Recordatorio 1 (vencido SLA)</h4>
+                        <p>Email amable</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">⚠️</div>
+                    <div class="step-content">
+                        <h4>Recordatorio 2 (+48h)</h4>
+                        <p>Email con CC a Héctor</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">🆘</div>
+                    <div class="step-content">
+                        <h4>Escalamiento</h4>
+                        <p>Héctor por Teams/WA/llamada</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3>📝 Plantillas de Recordatorios</h3>
+            
+            <h4>Recordatorio 1 (Amable)</h4>
+            <div class="callout callout-info">
+                <p><em>"Hola [Nombre], te comparto nuevamente [documento/arte] que envié el [fecha] para aprobación. Necesito tu OK para [día límite] para cumplir con el calendario. ¿Podrías revisarlo hoy? Gracias 😊"</em></p>
+            </div>
+
+            <h4>Recordatorio 2 (Formal + CC Héctor)</h4>
+            <div class="callout callout-warning">
+                <p><em>"Hola [Nombre], siguiendo up de mi email anterior sobre [documento/arte]. El deadline es [fecha] y necesito tu aprobación para poder avanzar. CC a Héctor para visibilidad. Quedo al pendiente."</em></p>
+            </div>
+
+            <h3>📌 ProTips</h3>
+            <div class="checklist">
+                <li>Documenta todo – guarda evidencia de cuándo enviaste solicitudes de aprobación</li>
+                <li>Sé específico en tus solicitudes: "Necesito aprobación de [X elemento] para [Y fecha]"</li>
+                <li>No esperes al último día – envía con tiempo buffer para escalamientos</li>
+                <li>Usa @menciones en Teams para notificaciones directas</li>
+                <li>Si escala a Héctor, prepara un resumen rápido: qué necesitas, por qué urge, cuándo pediste</li>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: SHAREPOINT HOME -->
+        <section id="sharepoint" class="section">
+            <h2><span class="emoji">📁</span> SharePoint Home: Tu Mejor Amigo</h2>
+            
+            <div class="callout callout-success">
+                <h4>🎯 Objetivo</h4>
+                <p>Repositorio central de todos los assets, documentos y recursos del equipo de marketing.</p>
+            </div>
+
+            <h3>📂 Contenido disponible</h3>
+            <div class="checklist">
+                <li>Logos (todas las versiones y formatos)</li>
+                <li>Manuales de marca</li>
+                <li>Tipografías corporativas</li>
+                <li>Patrones y texturas</li>
+                <li>Plantillas de diseño</li>
+                <li>Contactos clave internacionales</li>
+                <li>Marketing 4 All (Materiales hechos para otras áreas)</li>
+            </div>
+
+            <h3>🗺️ Rutas de Archivo (CRÍTICAS)</h3>
+            <ul>
+                <li><strong>Artes Finales:</strong> <code>Documentos/Materiales de Marketing/Diseño Gráfico/Solicitudes de Diseño/Artes Finales</code></li>
+                <li><strong>Contenido de Redes Sociales:</strong> <code>Documentos/Materiales de Marketing/Diseño Gráfico/Solicitudes de Diseño/</code></li>
+            </ul>
+
+            <h3>📝 Nomenclatura de Archivos</h3>
+            <p><strong>Formato:</strong> <code>[AAAA]-[MM]-[Hotel/Proyecto]-[Descripción]-v[#]</code></p>
+            
+            <h4>Ejemplos:</h4>
+            <ul>
+                <li><code>2025-03-CorporativoLATAM-PostDiaMujer-v1.png</code></li>
+                <li><code>2025-04-HotelPlaya-FlyerSemanaSanta-v2.pdf</code></li>
+            </ul>
+
+            <h3>📌 ProTips</h3>
+            <div class="checklist">
+                <li><strong>Plantillas son oro</strong> – crea y reutiliza para ser más eficiente</li>
+                <li><strong>IA para mockups</strong> – usa Midjourney/DALL-E para visualizar conceptos antes de producir</li>
+                <li><strong>Canva Teams</strong> – para colaboración en tiempo real (si falta licencia, avisar a Héctor)</li>
+                <li><strong>Guarda versiones</strong> – nunca sobrescribas, usa v1, v2, v3...</li>
+                <li><strong>Carpeta de Inspiración</strong> en SharePoint con referencias visuales</li>
+                <li><strong>Brief completo = menos iteraciones</strong> – pide toda la info antes de empezar</li>
+            </div>
+        </section>
+
+<section id="glosario" class="section">
+            <h2>📖 Glosario de Términos</h2>
+            <p>Todos los términos técnicos que usamos en el día a día.</p>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Término</th>
+                            <th>Definición</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Ack</strong></td>
+                            <td>Acknowledgement. Confirmar que recibiste una solicitud y dar estimado de cuándo estará lista.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>ADR</strong></td>
+                            <td>Average Daily Rate. Tarifa promedio por noche.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Batching</strong></td>
+                            <td>Agrupar tareas similares para hacerlas todas de un jalón (ej: diseñar 10 flyers en una sola sesión).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>B-roll</strong></td>
+                            <td>Video de apoyo que se usa para complementar la toma principal (ej: tomas de la ciudad, detalles del hotel).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>CMS</strong></td>
+                            <td>Content Management System. Sistema para gestionar contenido de un sitio web.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>CPC</strong></td>
+                            <td>Cost Per Click. Cuánto pagas por cada click en un anuncio.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>CTR</strong></td>
+                            <td>Click-Through Rate. % de personas que hacen click en tu anuncio vs cuántas lo ven.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>GBP</strong></td>
+                            <td>Google Business Profile. El perfil de Google de un negocio.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>ICE Portal</strong></td>
+                            <td>Sistema interno de BWH para actualizar contenido en bwhhotels.com.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>KPI</strong></td>
+                            <td>Key Performance Indicator. Métrica que mide el éxito de una actividad.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>NAP</strong></td>
+                            <td>Name, Address, Phone. La info básica de un negocio que debe ser consistente en todos lados.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>OTA</strong></td>
+                            <td>Online Travel Agency (ej: Expedia, Booking.com).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>RevPAR</strong></td>
+                            <td>Revenue Per Available Room. Métrica de ingresos por habitación disponible.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>ROAS</strong></td>
+                            <td>Return on Ad Spend. Cuánto dinero generas por cada dólar invertido en ads.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>SEM</strong></td>
+                            <td>Search Engine Marketing. Publicidad pagada en motores de búsqueda.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>SEO</strong></td>
+                            <td>Search Engine Optimization. Optimización para aparecer en resultados orgánicos de búsqueda.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>SLA</strong></td>
+                            <td>Service Level Agreement. Tiempo comprometido para responder y entregar una tarea.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>UGC</strong></td>
+                            <td>User Generated Content. Contenido creado por usuarios/clientes (fotos, reviews, etc.).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Yext</strong></td>
+                            <td>Plataforma para gestionar listings (NAP) de un negocio en múltiples directorios.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </div>
+
+
+
+        <!-- MANAGEMENT -->
+                        <section id="reuniones" class="section">
+            <h2><span class="emoji">🗓️</span> Reuniones y Rituales del Equipo</h2>
+            
+            <h3>📅 Calendario de Reuniones</h3>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Reunión</th>
+                        <th>Cuándo</th>
+                        <th>Duración</th>
+                        <th>Objetivo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>🌅 Morning Marketing Shot</strong></td>
+                        <td>Lunes - Jueves 8:30 AM - 9:00 AM</td>
+                        <td>30 min</td>
+                        <td>Alinear prioridades de la semana y del día</td>
+                    </tr>
+                    <tr>
+                        <td><strong>📱 Monthly Social Media Calendar</strong></td>
+                        <td>2do Viernes de cada mes 4:00 PM</td>
+                        <td>2 hrs y 30 min</td>
+                        <td>Crear el calendario editorial de RRSS y tareas asociadas en el planner</td>
+                    </tr>
+                    <tr>
+                        <td><strong>📊 Monthly Report</strong></td>
+                        <td>1er Martes de cada mes 11:00 AM</td>
+                        <td>90 min</td>
+                        <td>Presentar a RR las actualizaciones de todo el departamento incluyendo resultados</td>
+                    </tr>
+                    <tr>
+                        <td><strong>👤 1:1 Quincenal</strong></td>
+                        <td>Quincenal cada viernes</td>
+                        <td>30 min</td>
+                        <td>Feedback, desarrollo, preocupaciones con cada miembro del equipo</td>
+                    </tr>
+                    <tr>
+                        <td><strong>🌎 LATAM BI-Weekly Call</strong></td>
+                        <td>Quincenal</td>
+                        <td>90 min</td>
+                        <td>Feedback, desarrollo, preocupaciones con toda la oficina LATAM</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+    
+<!-- FOOTER -->
+    <div class="footer">
+        <h3>¡A rockear! 🚀</h3>
+        <p>Manual de Procesos de Marketing - BWH Hotels LATAM</p>
+        <p style="margin-top: 1rem; opacity: 0.8;">Versión 5.0 | Documento Vivo | Noviembre 2025 | 2025</p>
+    </div>
+
+    <!-- SCROLL TO TOP BUTTON -->
+    <div class="scroll-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+        ↑
+    </div>
+
+    <script>
+        // Progress bar
+        window.addEventListener('scroll', function() {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('progressBar').style.width = scrolled + '%';
+            
+            // Show/hide scroll to top button
+            const scrollTop = document.querySelector('.scroll-top');
+            if (window.pageYOffset > 300) {
+                scrollTop.classList.add('visible');
+            } else {
+                scrollTop.classList.remove('visible');
+            }
+        });
+
+        // FAQ Toggle
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', function() {
+                this.parentElement.classList.toggle('active');
+            });
+        });
+    
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const root = document.documentElement;
+        
+        // Check for saved theme preference or default to 'dark'
+        const currentTheme = localStorage.getItem('theme') || 'dark';
+        root.setAttribute('data-theme', currentTheme);
+        updateThemeToggle(currentTheme);
+        
+        themeToggle.addEventListener('click', function() {
+            const theme = root.getAttribute('data-theme');
+            const newTheme = theme === 'dark' ? 'light' : 'dark';
+            root.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeToggle(newTheme);
+        });
+        
+        // Keyboard support for theme toggle
+        themeToggle.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                themeToggle.click();
+            }
+        });
+        
+        function updateThemeToggle(theme) {
+            const icon = themeToggle.querySelector('.icon');
+            const label = themeToggle.querySelector('.label');
+            if (theme === 'dark') {
+                icon.textContent = '🌙';
+                label.textContent = 'Modo Claro';
+            } else {
+                icon.textContent = '☀️';
+                label.textContent = 'Modo Oscuro';
+            }
+        }
+
+
+    </script>
+
+<script id="faq-mobile-fix">
+document.addEventListener('DOMContentLoaded', function(){
+  document.querySelectorAll('.faq-item').forEach(function(item, idx){
+    var q = item.querySelector('.faq-question');
+    var a = item.querySelector('.faq-answer');
+    if(!q || !a) return;
+    q.setAttribute('role','button');
+    q.setAttribute('tabindex','0');
+    q.setAttribute('aria-controls','faq-a-'+idx);
+    q.setAttribute('aria-expanded', item.classList.contains('active') ? 'true':'false');
+    a.id = 'faq-a-'+idx;
+    function toggle(){
+      var active = item.classList.toggle('active');
+      q.setAttribute('aria-expanded', active ? 'true':'false');
+      a.style.maxHeight = active ? (a.scrollHeight+'px') : '0px';
+    }
+    q.addEventListener('click', toggle, {passive:true});
+    q.addEventListener('keydown', function(e){ if(e.key==='Enter' || e.key===' ') { e.preventDefault(); toggle(); } }, {passive:false});
+    if(item.classList.contains('active')){ a.style.maxHeight = a.scrollHeight+'px'; }
+    else { a.style.maxHeight = '0px'; }
+  });
+});
+</script>
+
+
+<script id="v7-global-capture-faq-theme-fix">
+(function(){
+  function ready(fn){ if(document.readyState!=='loading'){ fn(); } else { document.addEventListener('DOMContentLoaded', fn); } }
+  function isEl(n){ return n && n.nodeType===1; }
+
+  function getQA(item){
+    if(!item) return {};
+    return {
+      q: item.querySelector('.faq-question'),
+      a: item.querySelector('.faq-answer')
+    };
+  }
+
+  function initHeights(){
+    document.querySelectorAll('.faq-item').forEach(function(item, idx){
+      var qa = getQA(item);
+      if(!qa.q || !qa.a) return;
+      // ARIA + IDs
+      if(!qa.q.hasAttribute('tabindex')) qa.q.setAttribute('tabindex','0');
+      if(!qa.q.hasAttribute('role')) qa.q.setAttribute('role','button');
+      if(!qa.q.id) qa.q.id = 'faq-q-'+idx;
+      if(!qa.a.id) qa.a.id = 'faq-a-'+idx;
+      qa.q.setAttribute('aria-controls', qa.a.id);
+      // Height & expanded
+      qa.a.style.overflow = 'hidden';
+      qa.a.style.transition = 'max-height 0.3s ease';
+      var active = item.classList.contains('active');
+      qa.q.setAttribute('aria-expanded', active ? 'true':'false');
+      qa.a.style.maxHeight = active ? (qa.a.scrollHeight+'px') : '0px';
+    });
+  }
+
+  function closeAllAccordion(exceptItem){
+    document.querySelectorAll('.faq-item.active').forEach(function(openItem){
+      if(openItem===exceptItem) return;
+      var qa = getQA(openItem);
+      openItem.classList.remove('active');
+      if(qa.q) qa.q.setAttribute('aria-expanded','false');
+      if(qa.a) qa.a.style.maxHeight = '0px';
+    });
+  }
+
+  function toggleItem(item){
+    var qa = getQA(item);
+    if(!qa.q || !qa.a) return;
+    var willOpen = !item.classList.contains('active');
+    closeAllAccordion(item);
+    if(willOpen){
+      item.classList.add('active');
+      qa.q.setAttribute('aria-expanded','true');
+      qa.a.style.maxHeight = qa.a.scrollHeight + 'px';
+    }else{
+      item.classList.remove('active');
+      qa.q.setAttribute('aria-expanded','false');
+      qa.a.style.maxHeight = '0px';
+    }
+  }
+
+  function findAncestor(el, sel){
+    while(isEl(el) && el!==document.body){
+      if(el.matches(sel)) return el;
+      el = el.parentElement;
+    }
+    return null;
+  }
+
+  function ensureTapTargets(){
+    // Make sure these can receive taps
+    var css = document.createElement('style');
+    css.id = 'v7-tap-ensure';
+    css.textContent = [
+      '.faq-question{pointer-events:auto!important;cursor:pointer;-webkit-tap-highlight-color:rgba(0,0,0,0);position:relative;z-index:1;}',
+      '.faq-question *{pointer-events:none!important;}',
+      '.faq-answer{overflow:hidden;transition:max-height .3s ease;}',
+      '#themeToggle,.theme-toggle,.dark-mode-toggle,.mode-switch,.theme-switch,.toggle-theme,[data-theme-toggle]{pointer-events:auto!important;cursor:pointer;}'
+    ].join('\n');
+    document.head.appendChild(css);
+  }
+
+  function setupThemeFallback(){
+    var root = document.documentElement;
+    function getTheme(){ return root.getAttribute('data-theme') || localStorage.getItem('theme') || 'dark'; }
+    function setTheme(t){ root.setAttribute('data-theme', t); try{localStorage.setItem('theme', t);}catch(e){} }
+    function flip(){
+      var next = getTheme()==='dark' ? 'light' : 'dark';
+      setTheme(next);
+      // Optional label/icon sync if present
+      var t = document.querySelector('#themeToggle,.theme-toggle,.dark-mode-toggle,.mode-switch,.theme-switch,.toggle-theme,[data-theme-toggle]');
+      if(t){
+        var label = t.querySelector('.label'); if(label) label.textContent = next==='dark' ? 'Modo Claro' : 'Modo Oscuro';
+        var icon = t.querySelector('.icon'); if(icon) icon.textContent = next==='dark' ? '🌙' : '☀️';
+      }
+    }
+    // Global capture listeners that beat other handlers
+    ['click','touchend','pointerup'].forEach(function(evName){
+      document.addEventListener(evName, function(ev){
+        var tgt = ev.target.closest('#themeToggle,.theme-toggle,.dark-mode-toggle,.mode-switch,.theme-switch,.toggle-theme,[data-theme-toggle]');
+        if(!tgt) return;
+        ev.preventDefault(); ev.stopPropagation();
+        flip();
+      }, {passive:false, capture:true});
+    });
+  }
+
+  function neutralizeOverlaysOnTouch(){
+    // Temporarily disable overlay pointer-events during touches inside FAQ areas
+    var stickySel = ['.sticky','header','nav','.topbar','.appbar','.menubar','.sticky-header','.header','.navbar'];
+    var stickies = function(){ return Array.prototype.slice.call(document.querySelectorAll(stickySel.join(','))); };
+    document.addEventListener('touchstart', function(ev){
+      if(!findAncestor(ev.target, '.faq-container,.faq-item')) return;
+      stickies().forEach(function(s){ if(s){ s.dataset._pe = s.style.pointerEvents; s.style.pointerEvents='none'; } });
+    }, {passive:true, capture:true});
+    document.addEventListener('touchend', function(ev){
+      stickies().forEach(function(s){ if(s){ s.style.pointerEvents = s.dataset._pe || ''; delete s.dataset._pe; } });
+    }, {passive:true, capture:true});
+  }
+
+  ready(function(){
+    ensureTapTargets();
+    initHeights();
+    neutralizeOverlaysOnTouch();
+
+    // Global capture listeners for FAQ questions (works across all blocks)
+    ['click','touchend','pointerup'].forEach(function(evName){
+      document.addEventListener(evName, function(ev){
+        var q = findAncestor(ev.target, '.faq-question');
+        if(!q) return;
+        ev.preventDefault(); ev.stopPropagation();
+        var item = findAncestor(q, '.faq-item');
+        if(item) toggleItem(item);
+      }, {passive:false, capture:true});
+    });
+
+    // Keyboard support (Enter/Space)
+    document.addEventListener('keydown', function(e){
+      if(e.key!=='Enter' && e.key!==' ') return;
+      var active = document.activeElement;
+      if(active && active.matches('.faq-question')){
+        e.preventDefault(); e.stopPropagation();
+        var item = findAncestor(active, '.faq-item');
+        if(item) toggleItem(item);
+      }
+    }, true);
+
+    setupThemeFallback();
+  });
+})();
+</script>
+
+</body>
+</html>
